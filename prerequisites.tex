@@ -51,17 +51,27 @@ The simplest example of a simplicial set comes naturally from the Hom-sets of th
 \end{example}
 
 
-\begin{digression}[Pointed objects and category theory]
+\begin{digression}[Pointed objects and category theory]\label{digression:pointed}
     Many categories inherit a notion of a pointed object: topological spaces, sets and simplicial sets, for example. There is a very categorical way to describe what a pointed object should be.
 
     Let $\CC$ be a category with a terminal object $*$. A \emph{pointed object} in $\CC$ is a pair $(C,c_0)$, where $C \in \Ob{\CC}$ and $c_0$ is a morphism from $*$ to $\CC$.
 
     In topological spaces, a terminal object is a singleton $\{*\}$, so that a pointed topological space is indeed a space $X$ with a continuous map $\{*\} \to X$, i.e., a choice of a point $x_0 \in X$. The same can be said of sets.
 
-    For simplicial sets, a terminal object is given by the standard $0$-simplex $\Delta^0_{\bullet}$. Indeed, a morphism $X_\bullet \to \Delta^0_{\bullet}$ is the assignment of a morphism $f_n : X_n \to \Delta^0_{n}$ to each $\textbf{n} \in \Delta$ in a natural way. Since $Delta^n$ has a single simplex in each degree, the $f_n$ sends all simplices of $X_n$ to it. It is thus uniquely defined, and it necessarily gives a natural transformation. \\
+    For simplicial sets, a terminal object is given by the standard $0$-simplex $\Delta^0_{\bullet}$. Indeed, a morphism $X_\bullet \to \Delta^0_{\bullet}$ is the assignment of a morphism $f_n : X_n \to \Delta^0_{n}$ to each $\textbf{n} \in \Delta$ in a natural way. Since $\Delta^n$ has a single simplex in each degree, the $f_n$ sends all simplices of $X_n$ to it. It is thus uniquely defined, and it necessarily gives a natural transformation. \\
     Consequently, a pointed simplicial set should correspond to a simplicial set $X_\bullet$ with a choice of a map $\Delta^0_{\bullet} \to X_\bullet$. This is indeed equivalent to the definition given before: choosing a point $x_0 \in X_0$ results in a map $\Delta^0_{\bullet} \to X_\bullet$ by sending the only simplex of $\Delta^0_n$ to ${s_0}^{n}(x_0) \in X_n$. Likewise, a map $\Delta^0_{\bullet} \to X_{\bullet}$ gives as basepoint the image of the only simplex in $\Delta^0_0$.
-\end{digression}
 
+    In that sense, a map of pointed objects $f: (C, c_0) \to (D, d_0)$ must then respect the base point, i.e., the following diagram must be commutative.
+    % https://q.uiver.app/#q=WzAsMyxbMCwwLCJDIl0sWzIsMCwiRCJdLFsxLDIsIioiXSxbMiwwLCJjXzAiXSxbMiwxLCJkXzAiLDJdLFswLDEsImYiXV0=
+    \[\begin{tikzcd}
+        C && D \\
+        \\
+        & {*}
+        \arrow["f", from=1-1, to=1-3]
+        \arrow["{c_0}", from=3-2, to=1-1]
+        \arrow["{d_0}"', from=3-2, to=1-3]
+    \end{tikzcd}\]
+\end{digression}
 
 From a simplicial set $X_{\bullet}$, we may construct a category arising from maps between the standard simplices and $X_{\bullet}$.
 
@@ -186,7 +196,7 @@ Studying maps between the realizations of the standard simplices and topological
 \end{proof}
 
 \begin{remark}
-    Since geometric realization is a left adjoint, it preserves colimits.
+    Since geometric realization is a left adjoint, it preserves colimits. In particular, it preserves coproducts
 \end{remark}
 
 
@@ -264,5 +274,94 @@ Naturally, the construction may be iterated to obtain \emph{multisimplicial sets
 
 \subsection{Spectra}
 
+\subsubsection{Motivation}
+While the world of topological spaces is quite intuitive, it suffers from pathological issues that one may want to avoid. Let us first recall the definitions of fibrations and cofibrations.
+
+\begin{definition}
+    Let $ $
+\end{definition}
+
+\subsubsection{A model is all you need}
+While the link between topological spaces and simplicial sets is already clear from the adjunction between geometric realization and the singular set functor, the resemblance goes far beyond. In fact, \emph{model categories} axiomatize their key properties, and are an essential tool in algebraic topology.
+
+\begin{definition}
+    Let $\CC$ be a category. A \emph{retract} of a morphism $g : C \to D$ is a morphism $f : A \to B$ that is a retract of $g$ in the arrow category $\CC^{\rightarrow}$, i.e., such that there is a commutative diagram of the shape
+    % https://q.uiver.app/#q=WzAsNixbMCwwLCJBIl0sWzEsMCwiQyJdLFsyLDAsIkEiXSxbMCwxLCJCIl0sWzEsMSwiRCJdLFsyLDEsIkIiXSxbMCwxXSxbMSwyXSxbMCwzLCJmIiwyXSxbMSw0LCJnIiwyXSxbMiw1LCJmIl0sWzMsNF0sWzQsNV0sWzAsMiwiMV9BIiwxLHsiY3VydmUiOi0yfV0sWzMsNSwiMV9CIiwxLHsiY3VydmUiOjJ9XV0=
+    \[\begin{tikzcd}
+        A & C & A \\
+        B & D & B
+        \arrow[from=1-1, to=1-2]
+        \arrow["{1_A}"{description}, curve={height=-16pt}, from=1-1, to=1-3]
+        \arrow["f"', from=1-1, to=2-1]
+        \arrow[from=1-2, to=1-3]
+        \arrow["g"', from=1-2, to=2-2]
+        \arrow["f", from=1-3, to=2-3]
+        \arrow[from=2-1, to=2-2]
+        \arrow["{1_B}"{description}, curve={height=16pt}, from=2-1, to=2-3]
+        \arrow[from=2-2, to=2-3]
+    \end{tikzcd}\]
+\end{definition}
+
+\begin{definition}
+    Let $\CC$ be a category. A \emph{functorial factorization} is an ordered pair of endofunctors $(\alpha, \beta)$ on $\CC^{\rightarrow}$ such that $f = \beta(f) \circ \alpha(f)$ for all objects $f \in \CC^{\rightarrow}$, i.e., for all morphisms of $\CC$.
+\end{definition}
+
+\begin{definition}
+    Let $\CC$ be a category. If $i : A \to B$ and $p : X \to Y$ are two morphisms in $\CC$, we say that \emph{$i$ has the left lifting property with respect to $p$} if, for every commutative diagram
+
+    % https://q.uiver.app/#q=WzAsNCxbMCwwLCJBIl0sWzEsMCwiWCJdLFswLDEsIkIiXSxbMSwxLCJZIl0sWzAsMSwiZiJdLFswLDIsImkiLDJdLFsyLDMsImciLDJdLFsxLDMsInAiXV0=
+    \[\begin{tikzcd}
+        A & X \\
+        B & Y
+        \arrow["f", from=1-1, to=1-2]
+        \arrow["i"', from=1-1, to=2-1]
+        \arrow["p", from=1-2, to=2-2]
+        \arrow["g"', from=2-1, to=2-2]
+    \end{tikzcd}\]
+    there exists a lift $h : B \to X$ such that $f = h \circ i$ and $g = p \circ h$. In that case, we also say that \emph{$p$ has the right lifting property with respect to $i$}.
+\end{definition}
+
+
+\begin{definition}
+    Let $\CC$ be a category. A \emph{model structure} on $\CC$ is the choice of three classes of morphisms in $\CC$, called \emph{weak equivalences}, \emph{fibrations} and \emph{cofibrations}, as well as two functorial factorizations $(\alpha, \beta)$ and $(\gamma, \delta)$. A (co-)fibration that is also a weak equivalence is called \emph{trivial}. The structure must satisfy the following properties.
+    \begin{enumerate}
+        \item (2-out-of-3) Let $f, g$ be two composable morphisms in $\CC$. If two of $f, g$ and $g \circ f$ are weak equivalences, then so is the third.
+        \item (Closure under retracts) Let $f$ and $g$ be two morphisms in $\CC$. If $f$ is a retract of $g$ and $g$ is a cofibration, a fibration or a weak equivalence, then so is $f$.
+        \item (Lifting properties) Trivial cofibrations have the left lifting property with respect to fibrations, and cofibrations have the left lifting property with respect to trivial fibrations.
+        \item (Factorization) For any morphism $f$, $\alpha(f)$ is a cofibration, $\beta(f)$ is a trivial fibration, $\gamma(f)$ is a trivial cofibration and $\delta(f)$ is a fibration.
+    \end{enumerate}
+
+    A \emph{model category} is a category $\CC$ with all small limits and colimits, together with a model structure on $\CC$.
+\end{definition}
+
+The axioms of a model category are self-dual. In particular, this means that the opposite category of a model category $\op{\CC}$ is also a model category, where the cofibrations are the opposite morphisms of fibrations in $\CC$, and fibrations the opposite morphisms of cofibrations in $\CC$. This duality implies that results proven for fibrations imply results proven for cofibrations, and vice versa.
+
+The existence of all small limits and colimits implies that typical categorical constructions exist. In particular, it guarantees the existence of an initial and of a terminal object, seen respectively as the colimit or the limit of the empty diagram. We will denote the initial object with $0$, and the terminal object with $1$. By the discussion in \cref{digression:pointed}, the existence of a terminal object also implies the existence of pointed objects.
+
+Depending on the morphism from the initial object or to the terminal object, objects in $\CC$ are given specific names due to their inherited properties.
+
+\begin{definition}
+    Let $\CC$ be a model category. An object of $\CC$ is called \emph{cofibrant} if the unique morphism from the initial object is a cofibration. It is called \emph{fibrant} if the unique morphism to the terminal object is a fibration.
+\end{definition}
+
+\subsubsection{Examples of model categories}
+Before proceeding with more exotic examples, let us first exhibit the model structures of both topological spaces and simplicial sets that motivate the definition.
+
+\begin{definition}
+    A map $f: X \to Y$ in $\Top$ is a \emph{weak equivalence} if and only if the induced map
+    \[ f_* : \pi_n(X,x) \to \pi_n(Y,f(x)) \]
+    is an isomorphism for all $x \in X$ and all $n \geq 0$. 
+
+    A \emph{cofibration} is a map $f : X \to Y$ that has the right lifting property with respect to all inclusions $D^n \hookrightarrow D^n \times I$, where $D^n$ is included as $D^n \times \{0\}$.
+
+    A \emph{fibration} is a map that is a retract of a relative cell complex.
+\end{definition}
+While model categories take their vocabulary from topology
+
+
+
+\subsubsection{Monoidal categories}
+
+\subsubsection{Symmetric spectra}
 
 
