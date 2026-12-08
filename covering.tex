@@ -106,13 +106,20 @@ The definition of the $K$-theory of a category with covering families will arise
 \begin{definition}
     Let $\Gamma$ denote the category the objects of which are finite sets, while a morphism from $X$ to $Y$ consists of a map $f : X \to \mathcal{P}(Y)$ such that $f(x) \cap f(x') = \varnothing$ whenever $x \neq x'$. The composition of two maps $f: X \to \mathcal{P}(Y)$ and $g: Y \to \mathcal{P}(Z)$ is given by ${(g \circ f) (x) = \bigcup_{y \in f(x)} g(y)}$.
 
-    Let ${\CC}$ be a pointed category with initial-terminal object $*$.
+    Let ${\CC}$ be a pointed category with initial-terminal object $*$. % why not just require terminal object? then each Gamma-object is directly a pointed object by the opposite map of n \to 0.
     A \emph{$\Gamma$-object} in $\CC$ is a functor $A : \op{\Gamma} \to \CC$ such that $A(\varnothing)$ is isomorphic to $*$.
     
-    A \emph{$\Gamma$-space} is a $\Gamma$-object in $\Top_*$. It is \emph{special} if the map
+    A \emph{$\Gamma$-space} is a $\Gamma$-object in $\sSet_*$. It is \emph{special} if the map
     \[ p : A(\textbf{n}) \to A(\textbf{1}) \times \cdots \times A(\textbf{1}),\]
-    induced by the inclusions $i_k: \textbf{1} \hookrightarrow \textbf{n}$ given by $i_k(1) = \{k\}$, is a homotopy equivalence. It is \emph{very special} if it is special, and $\pi_0 A(\textbf{1})$ is an abelian group.
+    induced by the inclusions $i_k: \textbf{1} \hookrightarrow \textbf{n}$ given by $i_k(1) = \{k\}$, is a weak equivalence on geometric realizations. It is \emph{very special} if it is special, and $\pi_0 A(\textbf{1})$ is an abelian group.
+
+    A \emph{$\Gamma$-category} is a $\Gamma$-object in $\Cat$.
 \end{definition} 
+
+\begin{remark}
+    When defined in \cite{segal_categories_1974}, $\Gamma$-spaces were taken in $\Top_*$. However, all examples we will consider will naturally give simplicial sets, so we may as well adopt the point of view developed in \cite{Bousfield2006Aug}. Note in particular that any $\Gamma$-space yields a $\Gamma$-topological space by composing with the nerve functor.
+\end{remark}
+
 
 While this is the classical perspective on $\Gamma$-spaces as presented in \cite{segal_categories_1974}, there is another way to equivalently describe $\op{\Gamma}$ which is more straightforward.
 
@@ -135,7 +142,69 @@ While this is the classical perspective on $\Gamma$-spaces as presented in \cite
     Since essentially surjective, fully faithful functors are equivalences of categories, the categories $\op{\Gamma}$ and $\FinSet_*$ are equivalent.
 \end{proof}
 
-A $\Gamma$-space may therefore be seen as a covariant functor $A : \FinSet_* \to \Top_*$ such that $A(\textbf{0})$ is contractible. The conditions of being special and very special naturally translate to this version of the definition as well.
+A $\Gamma$-space may therefore be seen as a covariant functor $A : \FinSet_* \to \sSet_*$ such that $A(\textbf{0})$ is contractible. The conditions of being special and very special naturally translate to this version of the definition as well.
+
+The original point of view is still very much worth keeping in mind: as will be clear from examples, many times the base-point is "forgotten" when defining the images of a pointed set. In that sense, the original definition of $\op{\Gamma}$ is more natural. However, checking functoriality is far easier by thinking of pointed maps.
+
+Every $\Gamma$-category naturally yields a $\Gamma$-space by post-composing with the nerve functor. Examples of $\Gamma$-categories arise from certain categories with given structure. We will detail one such construction.
+    %cite delooping shimada
+\begin{definition}
+    Let $(\CC, \otimes, I)$ be a symmetric monoidal category. We construct the $\Gamma$-space $\hat{\CC}$ as follows. The objects of the category $\hat{\CC}(X)$ are systems
+    \[ \langle C_S ; \alpha_{S, T} \rangle\]
+    where $C_S$ is an object in $\CC$ for all $S \subseteq X^\circ$ and $\alpha_{S,T} : C_{S \cup T} \to C_S \otimes C_T$ is an isomorphism for all disjoint subsets $S, T \subseteq X^\circ$, such that $a_\varnothing = I$. These must furthermore fit in the following commutative diagrams.
+
+    % https://q.uiver.app/#q=WzAsNCxbMCwwLCJJIFxcb3RpbWVzIENfUyJdLFsxLDAsIkNfUyJdLFsxLDEsIkNfUyJdLFsyLDAsIkNfUyBcXG90aW1lcyBJIl0sWzAsMSwiXFxhbHBoYV97XFx2YXJub3RoaW5nLCBTfSJdLFswLDIsIlxcbGFtYmRhX3tTfSIsMl0sWzMsMSwiXFxhbHBoYV97UywgXFx2YXJub3RoaW5nfSIsMl0sWzMsMiwiXFxyaG9fe1N9Il0sWzEsMiwiIiwxLHsibGV2ZWwiOjIsInN0eWxlIjp7ImhlYWQiOnsibmFtZSI6Im5vbmUifX19XV0=
+    \[\begin{tikzcd}
+        {I \otimes C_S} & {C_S} & {C_S \otimes I} \\
+        & {C_S}
+        \arrow["{\alpha_{\varnothing, S}}", from=1-1, to=1-2]
+        \arrow["{\lambda_{S}}"', from=1-1, to=2-2]
+        \arrow[equals, from=1-2, to=2-2]
+        \arrow["{\alpha_{S, \varnothing}}"', from=1-3, to=1-2]
+        \arrow["{\rho_{S}}", from=1-3, to=2-2]
+    \end{tikzcd}\]
+
+    % https://q.uiver.app/#q=WzAsNSxbMCwwLCJDX3tTIFxcc3FjdXAgVCBcXHNxY3VwIFV9Il0sWzEsMCwiQ197UyBcXHNxY3VwIFR9IFxcb3RpbWVzIENfVSJdLFsyLDAsIihDX1MgXFxvdGltZXMgQ19UKSBcXG90aW1lcyBDX1UiXSxbMCwxLCJDX1MgXFxvdGltZXMgQ197VCBcXHNxY3VwIFV9Il0sWzIsMSwiQ19TIFxcb3RpbWVzICggQ19UIFxcb3RpbWVzIENfVSkiXSxbMCwxLCJcXGFscGhhX3tTXFxzcWN1cCBULCBVfSJdLFsxLDIsIlxcYWxwaGFfe1MsVH0gXFxvdGltZXMgXFxJZHtDX1V9Il0sWzAsMywiXFxhbHBoYV97UywgVFxcc3FjdXAgVX0iLDJdLFsyLDQsImEiXSxbMyw0LCJcXElke0NfU30gXFxvdGltZXMgXFxhbHBoYV97VCxVfSIsMl1d
+    \[\begin{tikzcd}
+        {C_{S \sqcup T \sqcup U}} & {C_{S \sqcup T} \otimes C_U} & {(C_S \otimes C_T) \otimes C_U} \\
+        {C_S \otimes C_{T \sqcup U}} && {C_S \otimes ( C_T \otimes C_U)}
+        \arrow["{\alpha_{S\sqcup T, U}}", from=1-1, to=1-2]
+        \arrow["{\alpha_{S, T\sqcup U}}"', from=1-1, to=2-1]
+        \arrow["{\alpha_{S,T} \otimes \Id{C_U}}", from=1-2, to=1-3]
+        \arrow["a", from=1-3, to=2-3]
+        \arrow["{\Id{C_S} \otimes \alpha_{T,U}}"', from=2-1, to=2-3]
+    \end{tikzcd}\]
+
+    % https://q.uiver.app/#q=WzAsNCxbMCwwLCJhX3tTIFxcc3FjdXAgVH0iXSxbMSwwLCJhX1MgXFxvdGltZXMgYV9UIl0sWzAsMSwiYV97VCBcXHNxY3VwIFN9Il0sWzEsMSwiYV9UIFxcb3RpbWVzIGFfUyJdLFswLDEsIlxcYWxwaGFfe1MsIFR9IiwyXSxbMCwyLCIiLDAseyJsZXZlbCI6Miwic3R5bGUiOnsiaGVhZCI6eyJuYW1lIjoibm9uZSJ9fX1dLFsyLDMsIlxcYWxwaGFfe1QsIFN9Il0sWzEsMywiY197UywgVH0iLDJdXQ==
+    \[\begin{tikzcd}
+        {a_{S \sqcup T}} & {a_S \otimes a_T} \\
+        {a_{T \sqcup S}} & {a_T \otimes a_S}
+        \arrow["{\alpha_{S, T}}"', from=1-1, to=1-2]
+        \arrow[equals, from=1-1, to=2-1]
+        \arrow["{c_{S, T}}"', from=1-2, to=2-2]
+        \arrow["{\alpha_{T, S}}", from=2-1, to=2-2]
+    \end{tikzcd}\]
+
+    A morphism $f : \langle C_S; \alpha_{S,T} \rangle \to \langle D_S ; \beta_{S,T} \rangle$ in $\hat{\CC}(X)$ is given by morphisms $f_S : C_S \to D_S$ for all $S \subseteq X^\circ$ such that
+    
+    % https://q.uiver.app/#q=WzAsNCxbMCwwLCJDX3tTIFxcc3FjdXAgVH0iXSxbMSwwLCJEX3tTIFxcc3FjdXAgVH0iXSxbMCwxLCJDX3tTfSBcXG90aW1lcyBDX1QiXSxbMSwxLCJEX1MgXFxvdGltZXMgRF9UIl0sWzAsMSwiZl97UyBcXHNxY3VwIFR9Il0sWzAsMiwiXFxhbHBoYV97UywgVH0iLDJdLFsyLDMsImZfUyBcXG90aW1lcyBmX1QiLDJdLFsxLDMsIlxcYmV0YV97UyxUfSJdXQ==
+    \[\begin{tikzcd}
+        {C_{S \sqcup T}} & {D_{S \sqcup T}} \\
+        {C_{S} \otimes C_T} & {D_S \otimes D_T}
+        \arrow["{f_{S \sqcup T}}", from=1-1, to=1-2]
+        \arrow["{\alpha_{S, T}}"', from=1-1, to=2-1]
+        \arrow["{\beta_{S,T}}", from=1-2, to=2-2]
+        \arrow["{f_S \otimes f_T}"', from=2-1, to=2-2]
+    \end{tikzcd}\]
+
+    For a pointed map $f: (X, x_0) \to (Y, y_0)$, the induced functor $\hat{f} : \hat{\CC}(X) \to \hat{\CC}(Y)$ \textbf{TO BE CONTINUED}
+\end{definition}
+
+While the definition is quite cumbersome, it boils down to defining $\hat{\CC}(X)$ as the category of functors from the partially ordered set $\mathcal{P}(X^\circ)$ to $\CC$ that furthermore respect the symmetric monoidal structure.
+
+\begin{example}
+    Let $P(R)$ be the category of finitely generated projective modules over $R$, given a symmetric monoidal structure using direct sum. 
+\end{example}
 
 To construct a spectrum from a $\Gamma$-space, we progressively expand both the domain and the co-domain of a $\Gamma$-space $A$ to obtain a new functor
 \[A : \Sp \to \Sp.\]
@@ -165,6 +234,8 @@ The specialness condition of a $\Gamma$-space ensures the stable homotopy groups
     If $A$ is a special $\Gamma$-space, then its associated spectrum $A(\SS)$ is an $\Omega$-spectrum.
 \end{proposition}
 
+We give no proof of this result, as it will be a direct consequence of a later theorem.
+
 \subsection{The spectrum associated to a category with covering families}
 
 In \cref{subsection:covering}, we constructed two different functors. First, for a given category with covering families $\CC$, there is the functor $- \wedge \CC : \FinSet_* \to \CatFam$. We also considered the functor $\W{} : \CatFam \to \Cat$ sending a category with covering families to its category of covers. For a given category with covering families $\CC$, composing both functors gives a functor from the category of finite pointed sets to the category of small categories. We may then take the geometric realization of the nerve of the resulting category, leading to a functor
@@ -180,7 +251,7 @@ Since $\textbf{0}$ consists only of the basepoint, the product $\Ob{\textbf{0}} 
 
 As a fundamental example of a spectrum coming from a category with covering families, let us consider again the category $\mathcal{E} A_*$ from \cref{example:EA}.
 
-\begin{proposition}\label{prop:EM-spectrum}
+\begin{proposition}[Lemma 7.1 in \cite{Bousfield2006Aug}]\label{prop:EM-spectrum}
     Let $A$ be a discrete abelian group. The spectrum associated to the category with covering families $\mathcal{E} A_*$ is the Eilenberg-MacLane spectrum of $A$.
 \end{proposition}
 
@@ -290,3 +361,38 @@ Admitting  a common refinement is an intuitive property that we expect two cover
 
 \subsubsection{Localization}
 
+\subsection[Recovering classical K-theory]{Recovering classical algebraic $K$-theory}
+As a good last sanity check, we may prove that the classical $K$-theory spectrum of a ring may be recovered in this framework. Let us consider the following covering structure.
+
+\begin{definition}
+    Define the category $\CC_R$ as follows. Its objects are finitely generated projective (left) $R$-modules. A morphism $f : P \to Q$ is given by an inclusion $P \hookrightarrow Q$ such that there is an isomorphism $f + f' : P \oplus P' \xto{\cong} Q$.
+
+    A multi-morphism $\{f_i : P_i \to Q\}_{i \in I}$ is a covering family if and only if the map
+    \[ \sum_{i \in I} f_i : \bigoplus_{i \in I} P_i \to Q \]
+    is an isomorphism.
+\end{definition}
+
+It should be no surprise this gives a covering structure.
+
+\begin{proposition}
+    The category $\CC_R$ with the covering families defined above is a category with covering families
+\end{proposition}
+
+\begin{proof}
+    By definition of a covering family in $\CC_R$, the singleton $\{P \xto{\Id{P}} P\}$ is a covering family. Furthermore, let $\{f_i:  P_i \to P\}_{i \in I}$ be a covering family and, for each $i \in I$, let $\{g_{ij} : Q_{ij} \to P_i\}_{j \in J_i}$ be a covering family of $P_i$. Then the composite family $\{f_i \circ g_{ij} : Q_{ij} \to P\}_{i \in I, j \in J_i}$ is a covering family since
+    \[ P \cong \bigoplus_{i \in I} P_i \cong \bigoplus_{i\in I} \big\lparen \bigoplus_{j \in J_i} Q_{ij} \big\rparen \cong \bigoplus_{i \in I, j \in J_i} Q_{ij}.\]
+    Furthermore, note $\Hom[\CC_R]{P}{0} = \varnothing$ for any object $P \neq 0$ since maps in $\CC_R$ are all injective, and the only morphism $0 \to 0$ is the identity 
+
+    To conclude, the family $\{0 \to 0\}_{i \in I}$ is a covering family for any finite set $I$ since ${0 \cong 0 \oplus 0}$.
+\end{proof}
+
+It remains to show that this structure does indeed recover the classical $K$-theory spectrum, which will use Quillen's theorem A.
+
+\begin{proposition}
+    There is an equivalence of spectra
+    \[ K(\CC_R) \simeq K(R) \]
+\end{proposition}
+
+\begin{proof}
+    
+\end{proof}
