@@ -361,6 +361,35 @@ Admitting  a common refinement is an intuitive property that we expect two cover
 
 \subsubsection{Localization}
 
+To state the localization theorem for categories with covering families, we need to broaden the scope and instead work on simplicial categories with covering families.
+
+\begin{definition}
+    A \emph{simplicial category with covering families} is a functor
+    \[ \CC_\bullet : \op{\Delta} \to \CatFam.\]
+    The $K$-theory spectrum of a simplicial category with covering families $\CC_\bullet$ is defined as the homotopy colimit
+    \[ K(\CC_\bullet) = \hocolim_{\textbf{n} \in \op{\Delta}}K(\CC_{\textbf{n}}).\]
+\end{definition}
+
+I'm not even going to pretend I understand homotopy colimits. Anyway, all examples we will care about come from constant simplicial categories with covering families, i.e., a simplicial category with covering family such that $\CC_n = \CC$ for all $n$, where $\CC$ is a category with covering families. In that case, $K(\CC_\bullet) \simeq K(\CC)$.
+
+Given a morphism of simplicial categories with covering families, i.e., a natural transformation $\tau : \CC_\bullet \to \DD_\bullet$, there is a simplicial category with covering families $\CC/F_\bullet$. \textbf{develop construction}. We are now ready to state the localization theorem.
+
+\begin{theorem}[Theorem 2.10 in \cite{calle_combinatorial_2025}]
+    Let $F : \DD_\bullet \to \CC_\bullet$ be a morphism of simplicial categories with covering families. Then there is a cofiber sequence
+    \[ K(\DD_\bullet) \xto{K F} K(\CC_\bullet) \to K(\CC/F_\bullet). \]
+\end{theorem}
+
+In particular, there is a long exact sequence of $K$-groups
+\[ \cdots \to K_n(\CC_\bullet) \to K_n(\CC/F_\bullet) \to K_{n-1}(\DD) \to \cdots \]
+where $K_n(\CC_\bullet) = \pi_n(K(\CC_\bullet))$. This result allows a very useful direct consequence
+
+\begin{corollary}
+    Let $\CC$ be a category with covering families. The $K$-theory spectrum $K(\CC)$ is an $\omega$-spectrum.
+\end{corollary}
+\begin{proof}
+    Consider the functor of categories with covering families $\CC \to *$. Seen as simplicial categories with covering families
+\end{proof}
+
 \subsection[Recovering classical K-theory]{Recovering classical algebraic $K$-theory}
 As a good last sanity check, we may prove that the classical $K$-theory spectrum of a ring may be recovered in this framework. Let us consider the following covering structure.
 
