@@ -11,7 +11,7 @@
 \usepackage{graphicx}
 \usepackage[utf8]{inputenc}
 \usepackage{csquotes}
-\usepackage[style=ieee, backend=biber, dateabbrev=false]{biblatex}
+\usepackage[style=alphabetic, backend=biber, dateabbrev=false]{biblatex}
 \usepackage{tikz}
 \usepackage{bbm}
 \usepackage{mathtools}
@@ -41,7 +41,7 @@
 \newcommand{\abs}[1]{\left| #1 \right|}
 \newcommand{\W}[1]{\mathcal{W}\lparen #1 \rparen}
 \newcommand{\Ob}[1]{\Obmathop{\lparen #1 \rparen}}
-\newcommand{\catreal}[1]{\abs{N_{\bullet}\lparen #1 \rparen}}
+\newcommand{\catreal}[1]{\abs{N_{\bullet}\left\lparen #1 \right\rparen}}
 \newcommand{\co}[1]{\textnormal{co}\lparen #1 \rparen}
 \newcommand{\we}[1]{\textnormal{we}\lparen #1 \rparen}
 \newcommand{\Pair}[1]{\textnormal{Pair}\lparen #1 \rparen}
@@ -60,15 +60,15 @@
 
 % Different classical categories
 
-\newcommand{\CatFam}{\textbf{CatFam}}
-\newcommand{\Cat}{\textbf{Cat}}
-\newcommand{\FinSet}{\textbf{FinSet}}
-\newcommand{\Top}{\textbf{Top}}
-\newcommand{\Set}{\textbf{Set}}
-\newcommand{\sSet}{\textbf{sSet}}
-\newcommand{\Wald}{\textbf{Wald}}
-\newcommand{\Sp}{\textbf{Sp}}
-\newcommand{\FinGraph}{\textbf{FinGraph}}
+\newcommand{\CatFam}{\textnormal{\textbf{CatFam}}}
+\newcommand{\Cat}{\textnormal{\textbf{Cat}}}
+\newcommand{\FinSet}{\textnormal{\textbf{FinSet}}}
+\newcommand{\Top}{\textnormal{\textbf{Top}}}
+\newcommand{\Set}{\textnormal{\textbf{Set}}}
+\newcommand{\sSet}{\textnormal{\textbf{sSet}}}
+\newcommand{\Wald}{\textnormal{\textbf{Wald}}}
+\newcommand{\Sp}{\textnormal{\textbf{Sp}}}
+\newcommand{\FinGraph}{\textnormal{\textbf{FinGraph}}}
 
 \newcommand{\colim}{\mathop{\mathrm{colim}}\limits}
 \newcommand{\hocolim}{\mathop{\mathrm{hocolim}}\limits}

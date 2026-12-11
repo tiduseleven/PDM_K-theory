@@ -151,7 +151,7 @@ Every $\Gamma$-category naturally yields a $\Gamma$-space by post-composing with
 \begin{definition}
     Let $(\CC, \otimes, I)$ be a symmetric monoidal category. We construct the $\Gamma$-space $\hat{\CC}$ as follows. The objects of the category $\hat{\CC}(X)$ are systems
     \[ \langle C_S ; \alpha_{S, T} \rangle\]
-    where $C_S$ is an object in $\CC$ for all $S \subseteq X^\circ$ and $\alpha_{S,T} : C_{S \cup T} \to C_S \otimes C_T$ is an isomorphism for all disjoint subsets $S, T \subseteq X^\circ$, such that $a_\varnothing = I$. These must furthermore fit in the following commutative diagrams.
+    where $C_S$ is an object in $\CC$ for all $S \subseteq X^\circ$ and $\alpha_{S,T} : C_{S \cup T} \to C_S \otimes C_T$ is an isomorphism for all disjoint subsets $S, T \subseteq X^\circ$, such that $C_\varnothing = I$. These must furthermore fit in the following commutative diagrams.
 
     % https://q.uiver.app/#q=WzAsNCxbMCwwLCJJIFxcb3RpbWVzIENfUyJdLFsxLDAsIkNfUyJdLFsxLDEsIkNfUyJdLFsyLDAsIkNfUyBcXG90aW1lcyBJIl0sWzAsMSwiXFxhbHBoYV97XFx2YXJub3RoaW5nLCBTfSJdLFswLDIsIlxcbGFtYmRhX3tTfSIsMl0sWzMsMSwiXFxhbHBoYV97UywgXFx2YXJub3RoaW5nfSIsMl0sWzMsMiwiXFxyaG9fe1N9Il0sWzEsMiwiIiwxLHsibGV2ZWwiOjIsInN0eWxlIjp7ImhlYWQiOnsibmFtZSI6Im5vbmUifX19XV0=
     \[\begin{tikzcd}
@@ -197,7 +197,11 @@ Every $\Gamma$-category naturally yields a $\Gamma$-space by post-composing with
         \arrow["{f_S \otimes f_T}"', from=2-1, to=2-2]
     \end{tikzcd}\]
 
-    For a pointed map $f: (X, x_0) \to (Y, y_0)$, the induced functor $\hat{f} : \hat{\CC}(X) \to \hat{\CC}(Y)$ \textbf{TO BE CONTINUED}
+    For a pointed map $f: (X, x_0) \to (Y, y_0)$, the induced functor $\hat{f} : \hat{\CC}(X) \to \hat{\CC}(Y)$ is defined as follows. Observe that for any subset $U \subseteq Y^\circ$, we have $y_0 \notin U$, and since $f(x_0) = y_0$ it follows that $f^{-1}(U) \subseteq X^\circ$. On objects, $\hat{f}$ sends a system $\langle C_S ; \alpha_{S,T} \rangle$ in $\hat{\CC}(X)$ to the system $\langle D_U ; \beta_{U,V} \rangle$ in $\hat{\CC}(Y)$ given by
+    \[ D_U := C_{f^{-1}(U)} \quad \text{and} \quad \beta_{U,V} := \alpha_{f^{-1}(U), f^{-1}(V)} : C_{f^{-1}(U \sqcup V)} \to C_{f^{-1}(U)} \otimes C_{f^{-1}(V)} \]
+    for all $U \subseteq Y^\circ$ and all disjoint subsets $U, V \subseteq Y^\circ$. Since $f^{-1}(\varnothing) = \varnothing$, we have $D_\varnothing = C_\varnothing = I$, and the required coherence diagrams for $\beta_{U,V}$ follow immediately from those for $\alpha_{f^{-1}(U), f^{-1}(V)}$. On morphisms, $\hat{f}$ sends a morphism $\varphi = \{\varphi_S\}_{S \subseteq X^\circ} : \langle C_S ; \alpha_{S,T} \rangle \to \langle C'_S ; \alpha'_{S,T} \rangle$ in $\hat{\CC}(X)$ to the morphism $\hat{f}(\varphi) : \langle D_U ; \beta_{U,V} \rangle \to \langle D'_U ; \beta'_{U,V} \rangle$ in $\hat{\CC}(Y)$ defined by
+    \[ (\hat{f}(\varphi))_U := \varphi_{f^{-1}(U)} : C_{f^{-1}(U)} \to C'_{f^{-1}(U)} \]
+    for each $U \subseteq Y^\circ$. This assignment is clearly functorial, and for composable pointed maps $f : (X, x_0) \to (Y, y_0)$ and $g : (Y, y_0) \to (Z, z_0)$, the identity $(g \circ f)^{-1}(W) = f^{-1}(g^{-1}(W))$ yields $\widehat{g \circ f} = \hat{g} \circ \hat{f}$. Moreover, $\hat{\CC}(\textbf{0})$ consists of a single object (indexed by $S = \varnothing$, with $C_\varnothing = I$) and its identity morphism, so $N_{\bullet}\hat{\CC}$ is indeed a $\Gamma$-space.
 \end{definition}
 
 While the definition is quite cumbersome, it boils down to defining $\hat{\CC}(X)$ as the category of functors from the partially ordered set $\mathcal{P}(X^\circ)$ to $\CC$ that furthermore respect the symmetric monoidal structure.
@@ -214,7 +218,9 @@ First, a $\Gamma$-space may be extended to a functor $A : \Set_* \to \sSet_*$ by
 for any pointed set $X \in \Set_*$. It may further be extended to have as domain and codomain $\sSet_*$, by taking the diagonal of the pointed bisimplicial set $A(X_\bullet)$. Notice this is indeed a bisimplicial set, as the composition of $A$ with $X : \op{\Delta} \to \Set_*$ produces a functor from $\op{\Delta}$ to the category of pointed simplicial sets. Concretely, $A(X_\bullet)$ is defined at level $n$ as
 \[ (A(X_\bullet))_n = (A(X_n))_n. \]
 
-For $X_\bullet,Y_\bullet \in \Ob{\sSet_*}$, there is a natural map of simplicial sets $$X_\bullet \wedge A(Y_\bullet) \to A(X_\bullet \wedge Y_\bullet),$$ given by taking an element $x \wedge y \in X_n \wedge (A(Y_n))_n$ to the \textbf{Yeah this is not clear yet lol}. This allows for the extension of $A$ to a functor from spectra to spectra. For a spectrum $X^{\bullet}$ (where $X^n$ is a simplicial set), we define $A(X^{\bullet})$ degree-wise by
+For $X_\bullet,Y_\bullet \in \Ob{\sSet_*}$, there is a natural map of simplicial sets $$X_\bullet \wedge A(Y_\bullet) \to A(X_\bullet \wedge Y_\bullet),$$ given by taking an element $x \wedge y \in X_n \wedge (A(Y_n))_n$ to the image of $y$ under the map $A(x \wedge -)_n : (A(Y_n))_n \to (A(X_n \wedge Y_n))_n$, where $x \wedge - : Y_n \to X_n \wedge Y_n$ is the map of pointed sets sending $z \in Y_n$ to $x \wedge z \in X_n \wedge Y_n$ (see~\cite[\S 4]{Bousfield2006Aug}). Note that if $x$ is the basepoint of $X_n$, then $x \wedge -$ is the constant map to the basepoint, so $A(x \wedge -)_n$ sends every element to the basepoint of $(A(X_n \wedge Y_n))_n$; similarly, if $y$ is the basepoint of $(A(Y_n))_n$, it is preserved since $A(x \wedge -)_n$ is a map of pointed sets. Hence this assignment is well-defined on the smash product $X_n \wedge (A(Y_n))_n$, and by functoriality of $A$ these maps commute with the face and degeneracy operators, yielding a morphism of simplicial sets natural in $X_\bullet$ and $Y_\bullet$.
+
+This allows for the extension of $A$ to a functor from spectra to spectra. For a spectrum $X^{\bullet}$ (where $X^n$ is a simplicial set), we define $A(X^{\bullet})$ degree-wise by
 \[ (A(X^{\bullet}))^{n} = A(X^n),\]
 with the structural maps as described above
 \[ S^1 \wedge A(X^n) \to A(S^1 \wedge X^n) \to A(X^{n+1}) \]
@@ -230,22 +236,22 @@ As we have progressively extended $\Gamma$-spaces to endomorphisms of the catego
 
 The specialness condition of a $\Gamma$-space ensures the stable homotopy groups of the associated spectrum are easier to compute.
 
-\begin{proposition}[Theorem 4.4 of~\cite{Bousfield2006Aug}]
+\begin{proposition}[Theorem 4.4 of~\cite{Bousfield2006Aug}]\label{prop:special_implies_omega-spectrum}
     If $A$ is a special $\Gamma$-space, then its associated spectrum $A(\SS)$ is an $\Omega$-spectrum.
 \end{proposition}
 
-We give no proof of this result, as it will be a direct consequence of a later theorem.
+We give no proof of this theorem, but a proof of a similar result will be given later in the context of categories with covering families.
 
 \subsection{The spectrum associated to a category with covering families}
 
 In \cref{subsection:covering}, we constructed two different functors. First, for a given category with covering families $\CC$, there is the functor $- \wedge \CC : \FinSet_* \to \CatFam$. We also considered the functor $\W{} : \CatFam \to \Cat$ sending a category with covering families to its category of covers. For a given category with covering families $\CC$, composing both functors gives a functor from the category of finite pointed sets to the category of small categories. We may then take the geometric realization of the nerve of the resulting category, leading to a functor
 
-\[ \abs{N_{\bullet}(\W{- \wedge \CC})} : \FinSet_* \to \Top_*. \]
+\[ \catreal{\W{- \wedge \CC}} : \FinSet_* \to \Top_*. \]
 
 Since $\textbf{0}$ consists only of the basepoint, the product $\Ob{\textbf{0}} \times \Ob{\CC}$ coincides with $\Ob{\textbf{0}} \vee \Ob{\CC}$, so that $\textbf{0} \wedge \CC$ is trivial. Consequently, so is its category of covers $\W{\textbf{0} \wedge \CC}$. Therefore, this functor  is a $\Gamma$-space, to which we may associate a spectrum. 
 
 \begin{definition}
-    Let $\CC$ be a category with covering families. The \emph{$K$-theory spectrum} of $\CC$, denoted $K(\CC)$, is the spectrum associated to the $\Gamma$-space $\abs{N_{\bullet}(\W{- \wedge \CC})}$.
+    Let $\CC$ be a category with covering families. The \emph{$K$-theory spectrum} of $\CC$, denoted $K(\CC)$, is the spectrum associated to the $\Gamma$-space $\catreal{\W{- \wedge \CC}}$.
 \end{definition}
 
 
@@ -258,7 +264,7 @@ As a fundamental example of a spectrum coming from a category with covering fami
 To show this, we will use a result about realizations of categories due to Quillen. It makes use of the slice category.
 
 \begin{definition}
-    Let $S : \mathcal{A} \to \mathcal{C}$ and $T : \mathcal{A} \to \mathcal{C}$ be two functors. The \emph{comma category} $S \downarrow T$ is the category whose objects are triples $(A, B, f)$ with $A \in \Ob{A}$, $B \in \Ob{B}$, and $f : S(A) \to T(B)$, a morphism in $\CC$. A morphism from $(A, B, f)$ to $(A', B', f')$ is given by a pair of morphisms $(g,h)$ where $g: A \to A'$ in $\mathcal A$ and $h : B \to B'$ in $\mathcal B$ such that the following diagram commutes.
+    Let $S : \mathcal{A} \to \CC$ and $T : \mathcal{A} \to \CC$ be two functors. The \emph{comma category} $S \downarrow T$ is the category whose objects are triples $(A, B, f)$ with $A \in \Ob{A}$, $B \in \Ob{B}$, and $f : S(A) \to T(B)$, a morphism in $\CC$. A morphism from $(A, B, f)$ to $(A', B', f')$ is given by a pair of morphisms $(g,h)$ where $g: A \to A'$ in $\mathcal A$ and $h : B \to B'$ in $\mathcal B$ such that the following diagram commutes.
 
     % https://q.uiver.app/#q=WzAsNCxbMCwwLCJTKEEpIl0sWzEsMCwiUyhBJykiXSxbMCwxLCJUKEIpIl0sWzEsMSwiVChCJykiXSxbMCwxLCJTKGcpIl0sWzAsMiwiZiIsMl0sWzIsMywiVChoKSIsMl0sWzEsMywiZiciXV0=
     \[\begin{tikzcd}[ampersand replacement=\&,cramped]
@@ -290,7 +296,7 @@ To show this, we will use a result about realizations of categories due to Quill
 We are now ready to state Quillen's Theorem A \cite{quillen_higher_1973}.
 
 \begin{theorem}[Quillen's Theorem A]
-    Let $F : \CC \to \DD$ be a functor. If, for every $D \in \Ob{D}$, the realization of the comma category $\abs{N_{\bullet}(F/D)}$ is contractible, the induced functor $\abs{N_{\bullet}(\CC)} \to \abs{N_{\bullet}(\DD)}$ is a weak homotopy equivalence.
+    Let $F : \CC \to \DD$ be a functor. If, for every $D \in \Ob{D}$, the realization of the comma category $\catreal{F/D}$ is contractible, the induced functor $\catreal{\CC} \to \catreal{\DD}$ is a weak homotopy equivalence.
 \end{theorem}
 
 \begin{proof}[Proof of \cref{prop:EM-spectrum}]
@@ -304,19 +310,21 @@ We are now ready to state Quillen's Theorem A \cite{quillen_higher_1973}.
     \[\sum_{x \in X \setminus f^{-1}(y_0)} a_x f(x).\]
     The composition is associative by associativity of the sum. Furthermore, $F(*) = \varnothing$, making it a $\Gamma$-space. Finally, there is an obvious homeomorphism $F(\textbf{n}) \cong F(\textbf{1}) \times \cdots \times F(\textbf{1})$, since $F(\textbf{n}) \cong A^n$ and $F(\textbf{1}) \cong A$ and both sides have the discrete topology, so that it is special.
 
-    The spectrum associated to this $\Gamma$-space is actually the Eilenberg-MacLane spectrum $HA$. \textbf{still not proved}
+    The spectrum associated to this $\Gamma$-space is actually the Eilenberg-MacLane spectrum $HA$. First, by \cref{prop:special_implies_omega-spectrum} states that the spectrum of a special $\Gamma$-space is an $\Omega$-spectrum. Consequently, we may compute directly compute homotopy groups degree-wise. In particular, the homotopy groups of the spectrum are given by $\pi_k F(\SS) \cong \pi_k F(S^0) = \pi_k F(\textbf{1})$ for all $k \ge 0$, and $\pi_k F(\SS) = 0$ for $k < 0$. Moreover, observe that $\pi_0 F(\textbf{1}) \cong A$ is already an abelian group (with addition induced by the fold map $\textbf{2} \to \textbf{1}$ sending both non-basepoints to the unique non-basepoint of $\textbf{1}$). Since $F(\textbf{1}) \cong A$ is equipped with the discrete topology, we obtain
+    \[ \pi_k F(\SS) \cong \pi_k F(\textbf{1}) \cong \begin{cases} A & \text{if } k = 0, \\ 0 & \text{if } k \neq 0. \end{cases} \]
+    Thus, the spectrum associated to $F$ is indeed the Eilenberg-MacLane spectrum $HA$.
 
     To show the spectrum associated to $\mathcal{E} A_*$ is the Eilenberg-MacLane spectrum of $A$, we will show both $\Gamma$-spaces are equivalent. First, let $U(X \otimes A)$ denote the set $X \otimes A$ seen as a discrete category, i.e., the category whose objects are elements of $X \otimes A$ and the only morphisms are the identity. There is a functor
     \[ \Sigma : \W{X \wedge \mathcal{E} A_*} \to U(X \otimes A) \]
     given by sending a finite set $\{(x_i, a_i)\}_{i \in I}$ to the element $\sum_{i \in I} a_i x_i$. The functoriality of this amounts to morphisms in $\W{X \wedge \mathcal{E} A_*}$ being coverings of such a finite set and the definition of a covering in $\mathcal{E} A_*$. By functoriality of the nerve and the geometric realization, this induces a map of $\Gamma$-spaces
-    \[ \abs{N_{\bullet}(- \wedge \mathcal{E} A_*)} \to \abs{N_{\bullet}(U(- \otimes A))}.\]
-    As discussed in \cref{example:discrete_cat_realisation}, the space $\abs{N_{\bullet}(X \otimes A)}$ is precisely $X \otimes A$ for any set $X$. Therefore, there is a map of $\Gamma$-spaces
-    \[ \abs{N_{\bullet}(- \wedge \mathcal{E} A_*)} \to - \otimes A. \]
+    \[ \catreal{- \wedge \mathcal{E} A_*} \to \catreal{U(- \otimes A)}.\]
+    As discussed in \cref{example:discrete_cat_realisation}, the space $\catreal{X \otimes A}$ is precisely $X \otimes A$ for any set $X$. Therefore, there is a map of $\Gamma$-spaces
+    \[ \catreal{- \wedge \mathcal{E} A_*} \to - \otimes A. \]
     This map induces a map of spectra
     \[ K(\mathcal{E} A_*) \to HA. \]
     To show both spectra are equivalent, we will use Quillen's theorem A on $\Sigma$. 
     
-    To do so, let $d := \sum_{j \in J} a_j x_j$ be an element of $U(X \otimes A)$. Since $U(X \otimes A)$ is discrete, the comma category $\Sigma / d$ is  given by the full subcategory of $W(X \wedge \mathcal{E} A_*)$ whose objects are finite sets $\{(x'_i, a'_i)\}_{i \in I}$ such that $\sum_{i \in I} a'_i x'_i = d$. This category has a terminal object, namely $d$. By \cref{proposition:terminal_implies_contractible}, the geometric realization $\abs{N_{\bullet}(\Sigma / d)}$ is contractible. Thus, by Quillen's Theorem A, the functor $\Sigma$ induces a weak homotopy equivalence of realizations $\abs{N_{\bullet}(W(X \wedge \mathcal{E} A_*))} \to U(X \otimes A)$. This consequently induces an equivalence of spectra $K(\mathcal{E} A_*) \simeq H A$.
+    To do so, let $d := \sum_{j \in J} a_j x_j$ be an element of $U(X \otimes A)$. Since $U(X \otimes A)$ is discrete, the comma category $\Sigma / d$ is  given by the full subcategory of $W(X \wedge \mathcal{E} A_*)$ whose objects are finite sets $\{(x'_i, a'_i)\}_{i \in I}$ such that $\sum_{i \in I} a'_i x'_i = d$. This category has a terminal object, namely $d$. By \cref{proposition:terminal_implies_contractible}, the geometric realization $\catreal{\Sigma / d}$ is contractible. Thus, by Quillen's Theorem A, the functor $\Sigma$ induces a weak homotopy equivalence of realizations $\catreal{W(X \wedge \mathcal{E} A_*)} \to U(X \otimes A)$. This consequently induces an equivalence of spectra $K(\mathcal{E} A_*) \simeq H A$.
     
 \end{proof}
 
@@ -332,12 +340,32 @@ Much like $K_0(R)$ is obtained as a quotient of the free abelian group over isom
 
 \begin{proposition}[Proposition $3.8$ in \cite{bohmann_trace_2024}]
     Let $\CC$ be a category with covering families. There is an isomorphism
-    \[ K_0(\CC) \cong \frac{\ZZ[\Ob{\CC}]}{[A] = [\sum_{i \in I} A_i]} \]
+    \[ K_0(\CC) \cong \frac{\ZZ[\Ob{\CC}]}{[A] = \sum_{i \in I} [A_i]} \]
     where the equivalence relation is taken over all covering families $\{A_i \to A\}_{i \in I}$.
 \end{proposition}
 
 \begin{proof}
+    We adapt the proof of \cite[Theorem~2.13]{zakharevich2016ktheoryassemblers} to the setting of categories with covering families. Let $F : \FinSet_* \to \Top_*$ be the $\Gamma$-space defining $K(\CC)$, given by $F(X) = \catreal{\W{X \wedge \CC}}$. By \cite[Lemma~3.6]{bohmann_trace_2024}, $F$ is a special $\Gamma$-space whose associated spectrum is $K(\CC)$, so we have $K_0(\CC) = \pi_0 K(\CC) = \pi_0 F(\SS)$.
+
+    Since $F$ is special, the set of path components $\pi_0 F(\textbf{1}) = \pi_0 \catreal{\W{\CC}}$ inherits the structure of an abelian monoid with multiplication given by the composite
+    \[ \pi_0 F(\textbf{1}) \times \pi_0 F(\textbf{1}) \xleftarrow{\cong} \pi_0 F(\textbf{2}) \xrightarrow{F(\mu)_*} \pi_0 F(\textbf{1}), \]
+    where the first bijection is induced by the equivalence $\tilde{\Pi} : \W{\textbf{2} \wedge \CC} \to \W{\CC} \oplus \W{\CC}$ of \cite[Lemma~3.6]{bohmann_trace_2024} and $\mu : \textbf{2} \to \textbf{1}$ is the fold map sending both non-basepoint elements of $\textbf{2}$ to the non-basepoint element of $\textbf{1}$. Passing to categories of covers, this operation is induced by the composite functor
+    \[ \W{\CC} \oplus \W{\CC} \xrightarrow{\tilde{\Pi}^{-1}} \W{\textbf{2} \wedge \CC} \xrightarrow{\W{\mu \wedge \Id{\CC}}} \W{\CC}, \]
+    where $\tilde{\Pi}^{-1}$ is a quasi-inverse to $\tilde{\Pi}$ sending a pair of collections $(\{A_i\}_{i \in I}, \{B_j\}_{j \in J})$ to $\{C_k\}_{k \in I \sqcup J}$, with $C_k = A_k$ in the first copy of $\CC$ for $k \in I$ and $C_k = B_k$ in the second copy of $\CC$ for $k \in J$. Post-composing with $\W{\mu \wedge \Id{\CC}}$ simply forgets which copy of $\CC$ each object lies in, so the monoid operation on $\pi_0 \catreal{\W{\CC}}$ is induced by taking the disjoint union of indexing sets:
+    \[ [\{A_i\}_{i \in I}] + [\{B_j\}_{j \in J}] = [\{C_k\}_{k \in I \sqcup J}]. \]
+    By \cite[Section~4]{segal_categories_1974} (see also \cite[Theorem~4.4]{Bousfield2006Aug}), $\pi_0 K(\CC) = \pi_0 F(\SS)$ is the group completion of this abelian monoid.
+
+    Every object $\{A_i\}_{i \in I}$ of $\W{\CC}$ decomposes as the disjoint union $\bigsqcup_{i \in I} \{A_i\}$ of singletons of non-distinguished objects of $\CC$. Consequently, the monoid $\pi_0 \catreal{\W{\CC}}$ is generated by the classes $[\{A\}]$ for $A \in \Ob{\CC} \setminus \{*\}$ (with identity element $[\varnothing]$), and its group completion $K_0(\CC)$ is a quotient of the free abelian group $\ZZ[\Ob{\CC} \setminus \{*\}]$.
+
+    The relations in $\pi_0 \catreal{\W{\CC}}$ are generated by the morphisms of $\W{\CC}$. Any morphism $f : \{A_i\}_{i \in I} \to \{B_j\}_{j \in J}$ in $\W{\CC}$ decomposes as a disjoint union $\bigsqcup_{j \in J} \left(\{A_i\}_{i \in f^{-1}(j)} \to \{B_j\}\right)$, where each component $\{f_i : A_i \to B_j\}_{i \in f^{-1}(j)}$ is a covering family in $\CC$ and therefore imposes the relation
+    \[ [\{B_j\}] = \left[\{A_i\}_{i \in f^{-1}(j)}\right] = \sum_{i \in f^{-1}(j)} [\{A_i\}]. \]
+    Conversely, every covering family $\{f_i : A_i \to A\}_{i \in I}$ of a non-distinguished object $A \in \Ob{\CC} \setminus \{*\}$ (with $A_i \in \Ob{\CC} \setminus \{*\}$) defines a morphism $\{A_i\}_{i \in I} \to \{A\}$ in $\W{\CC}$, so the relations in $\pi_0 \catreal{\W{\CC}}$ correspond to the covering families in $\CC$.
+
+    Finally, to compare this presentation with the quotient in the statement of the proposition, observe that the only difference is the inclusion of the distinguished basepoint $* \in \Ob{\CC}$ among the generators. However, by definition of a category with covering families, $\{* \to *\}_{i \in \varnothing}$ is a covering family of $*$, which imposes the relation $[*] = 0$. Including $*$ among the generators therefore does not affect the quotient group, yielding the desired isomorphism.
+
 \end{proof}
+
+In particular, there is a map of sets $\iota : \Ob{\CC} \to K_0(\CC)$ sending an object $C$ to its class in $K_0(\CC)$. Furthermore, $K_0$ may be seen as the universal covering invariant. That is, given a map $f : \Ob{\CC} \to A$ from $\Ob{\CC}$ to an abelian group such that $\sum_{i \in I} f(C_i) = C$ for any covering family $\{C_i \to C\}_{i \in I}$, there is a unique group homomorphism $\hat{f} : K_0(\CC) \to A$ such that $f = \hat{f} \circ \iota$.
 
 \subsubsection{Dévissage}
 While Dévissage traditionally uses filtrations to restrict $K$-theory to a smaller subcategory, we will in this context require the subcategory to properly cover objects of the full category. For the result to hold, we need an additional condition on the category with covering families.
@@ -356,7 +384,48 @@ Admitting  a common refinement is an intuitive property that we expect two cover
     is an equivalence of spectra.
 \end{theorem}
 \begin{proof}
-    \textbf{complete proof}
+    We adapt the proof of \cite[Theorem~B]{zakharevich2016ktheoryassemblers} to the setting of categories with covering families (see also \cite[Theorem~2.8]{calle_combinatorial_2025}). First, we reduce the statement to showing that the functor $\W{i} : \W{\DD} \to \W{\CC}$ induces a weak homotopy equivalence on geometric realizations of nerves, following \cite[Lemma~4.1]{zakharevich2016ktheoryassemblers}. For any finite pointed set $(X, x_0)$, we have a commutative diagram of categories
+    % https://q.uiver.app/#q=WzAsNCxbMCwwLCJcXFd7WCBcXHdlZGdlIFxcRER9Il0sWzEsMCwiXFxXe1ggXFx3ZWRnZSBcXENDfSJdLFswLDEsIlxcYmlnb3BsdXNfe1heXFxjaXJjfSBcXFd7XFxERH0iXSxbMSwxLCJcXGJpZ29wbHVzX3tYXlxcY2lyY30gXFxXe1xcQ0N9Il0sWzAsMSwiXFxXe1xcSWR7WH0gXFx3ZWRnZSBpfSJdLFswLDIsIlxcdGlsZGV7XFxQaX0iLDJdLFsxLDMsIlxcdGlsZGV7XFxQaX0iXSxbMiwzLCJcXGJpZ29wbHVzX3tYXlxcY2lyY30gXFxXe2l9IiwyXV0=
+    \[\begin{tikzcd}
+        {\W{X \wedge \DD}} & {\W{X \wedge \CC}} \\
+        {\bigoplus_{X^\circ} \W{\DD}} & {\bigoplus_{X^\circ} \W{\CC}}
+        \arrow["{\W{\Id{X} \wedge i}}", from=1-1, to=1-2]
+        \arrow["{\tilde{\Pi}}"', from=1-1, to=2-1]
+        \arrow["{\tilde{\Pi}}", from=1-2, to=2-2]
+        \arrow["{\bigoplus_{X^\circ} \W{i}}"', from=2-1, to=2-2]
+    \end{tikzcd}\]
+    where the vertical functors $\tilde{\Pi}$ are equivalences of categories by \cite[Lemma~3.6]{bohmann_trace_2024}. Since $X^\circ$ is finite, the weak product $\bigoplus_{X^\circ}$ coincides with the finite product $\prod_{X^\circ}$. Taking nerves and geometric realizations, the vertical maps become homotopy equivalences, while the bottom horizontal map is a $\abs{X^\circ}$-fold product of $\catreal{\W{i}} : \catreal{\W{\DD}} \to \catreal{\W{\CC}}$ with itself. Thus, if $\catreal{\W{i}}$ is a weak homotopy equivalence, the two-out-of-three property implies that $\catreal{\W{\Id{X} \wedge i}}$ is a weak homotopy equivalence for every finite pointed set $X$. Applying this to $X = S^k_n$ for each $k, n \ge 0$ and passing to realizations of the resulting simplicial spaces (or diagonals of the corresponding bisimplicial sets, as in \cite[Lemma~4.1]{zakharevich2016ktheoryassemblers}), we deduce that $K(i)_k : K(\DD)_k \to K(\CC)_k$ is a weak homotopy equivalence for all $k \ge 0$, and hence $K(i)$ is an equivalence of spectra.
+
+    It therefore remains to show that $\catreal{\W{i}} : \catreal{\W{\DD}} \to \catreal{\W{\CC}}$ is a weak homotopy equivalence. By Quillen's Theorem A, it suffices to prove that for every object $Y \in \Ob{\W{\CC}}$, the geometric realization $\catreal{\W{i}/Y}$ of the comma category $\W{i}/Y$ is contractible.
+
+    Observe first that for every object $E = \{E_k\}_{k \in K} \in \Ob{\W{\CC}}$, there exists an object $E' \in \Ob{\W{\DD}}$ together with a morphism $E' \to E$ in $\W{\CC}$. Indeed, by hypothesis, for each $k \in K$ there exists a covering family $\{D^{(k)}_\ell \to E_k\}_{\ell \in L_k}$ in $\CC$ with $D^{(k)}_\ell \in \Ob{\DD}$. Omitting any copies of the distinguished basepoint $*$, we obtain an object
+    \[
+        E' := \left\{ D^{(k)}_\ell \right\}_{k \in K,\, \ell \in L_k} \in \Ob{\W{\DD}},
+    \]
+    and the projection $(k, \ell) \mapsto k$ together with the given covering families defines a morphism $E' \to E$ in $\W{\CC}$. In particular, taking $E = Y$ shows that $\W{i}/Y$ is non-empty.
+    Recall that a category $\mathcal{J}$ is \emph{cofiltered} if it satisfies the following three conditions:
+    \begin{enumerate}
+        \item $\mathcal{J}$ is non-empty (i.e., $\Ob{\mathcal{J}} \neq \emptyset$);
+        \item for every pair of objects $A, B \in \Ob{\mathcal{J}}$, there exists an object $C \in \Ob{\mathcal{J}}$ together with morphisms $C \to A$ and $C \to B$;
+        \item for every pair of parallel morphisms $u, v : A \rightrightarrows B$ in $\mathcal{J}$, there exists an object $C \in \Ob{\mathcal{J}}$ and a morphism $w : C \to A$ such that $u \circ w = v \circ w$.
+    \end{enumerate}
+    By \cite[Lemma~4.3]{zakharevich2016ktheoryassemblers} (see also \cite[Corollary~2, Section~1]{quillen_higher_1973}), a cofiltered category has a contractible nerve.
+
+    We now verify that $\W{i}/Y$ is cofiltered. Let $(A, f : A \to Y)$ and $(B, g : B \to Y)$ be two objects in $\W{i}/Y$, with $A, B \in \Ob{\W{\DD}}$. Viewing $A \xto{f} Y \xleftarrow{g} B$ as a diagram in $\W{\CC}$ and using the hypothesis that $\CC$ has refinements, the analogue of \cite[Proposition~2.11(2)]{zakharevich2016ktheoryassemblers} ensures that this diagram can be completed to a commutative square
+    % https://q.uiver.app/#q=WzAsNCxbMCwwLCJFIl0sWzEsMCwiQiJdLFswLDEsIkEiXSxbMSwxLCJZIl0sWzAsMSwicSJdLFswLDIsInAiLDJdLFsxLDMsImciXSxbMiwzLCJmIiwyXV0=
+    \[\begin{tikzcd}
+        E & B \\
+        A & Y
+        \arrow["q", from=1-1, to=1-2]
+        \arrow["p"', from=1-1, to=2-1]
+        \arrow["g", from=1-2, to=2-2]
+        \arrow["f"', from=2-1, to=2-2]
+    \end{tikzcd}\]
+    in $\W{\CC}$ for some object $E \in \Ob{\W{\CC}}$. By the observation above, there exists an object $E' \in \Ob{\W{\DD}}$ and a morphism $r : E' \to E$ in $\W{\CC}$. Since $\DD$ is a full subcategory of $\CC$ with covering families, $\W{\DD}$ is a full subcategory of $\W{\CC}$, so the composites $p \circ r : E' \to A$ and $q \circ r : E' \to B$ are morphisms in $\W{\DD}$. Moreover,
+    \[
+        f \circ (p \circ r) = (f \circ p) \circ r = (g \circ q) \circ r = g \circ (q \circ r).
+    \]
+    Denoting this common composite by $h : E' \to Y$, we obtain an object $(E', h)$ of $\W{i}/Y$ equipped with morphisms $(E', h) \to (A, f)$ and $(E', h) \to (B, g)$ in $\W{i}/Y$. By Quillen's Theorem A, $\catreal{\W{i}}$ is a weak homotopy equivalence, completing the proof.
 \end{proof}
 
 \subsubsection{Localization}
@@ -372,7 +441,27 @@ To state the localization theorem for categories with covering families, we need
 
 I'm not even going to pretend I understand homotopy colimits. Anyway, all examples we will care about come from constant simplicial categories with covering families, i.e., a simplicial category with covering family such that $\CC_n = \CC$ for all $n$, where $\CC$ is a category with covering families. In that case, $K(\CC_\bullet) \simeq K(\CC)$.
 
-Given a morphism of simplicial categories with covering families, i.e., a natural transformation $\tau : \CC_\bullet \to \DD_\bullet$, there is a simplicial category with covering families $\CC/F_\bullet$. \textbf{develop construction}. We are now ready to state the localization theorem.
+Given a morphism of simplicial categories with covering families, i.e., a natural transformation $\tau : \CC_\bullet \to \DD_\bullet$, there is a simplicial category with covering families $\CC/F_\bullet$. To describe this construction (see \cite[Definition~6.1]{zakharevich2016ktheoryassemblers} and \cite[Remark~2.12]{calle_combinatorial_2025}), recall first that given any family $\{\mathcal{A}_j\}_{j \in J}$ of categories with covering families, their coproduct $\bigvee_{j \in J} \mathcal{A}_j$ in $\CatFam$ has objects
+\[
+    \Ob{\bigvee_{j \in J} \mathcal{A}_j} = \{*\} \sqcup \bigsqcup_{j \in J} \left(\Ob{\mathcal{A}_j} \setminus \{*\}\right),
+\]
+where the distinguished basepoints of the categories $\mathcal{A}_j$ are identified to a single basepoint $*$. Morphisms between non-distinguished objects are inherited from the respective categories $\mathcal{A}_j$ (with no morphisms between non-distinguished objects in distinct summands), and a multi-morphism is a covering family if and only if it is $\{* \to *\}_{i \in I}$ for some finite set $I$, or all of its objects lie in a single summand $\mathcal{A}_j$ and it forms a covering family in $\mathcal{A}_j$.
+
+Given a morphism $F : \DD_\bullet \to \CC_\bullet$ of simplicial categories with covering families, the simplicial category with covering families $\CC/F_\bullet$ (also written $(\CC/F)_\bullet$) is defined at simplicial level $n \ge 0$ by
+\[ (\CC/F)_n := \CC_n \vee \left(S^1_n \wedge \DD_n\right) \cong \CC_n \vee \left(\bigvee_{k=1}^n \DD_n\right), \]
+where $S^1_\bullet = \Delta^1 / \partial\Delta^1$ is the simplicial circle with $n$-simplices $S^1_n = \{*, 1, \dots, n\}$. Since $\vee$ is the coproduct in $\CatFam$, it suffices to define the face maps $d_i : (\CC/F)_n \to (\CC/F)_{n-1}$ ($0 \le i \le n$) and degeneracy maps $s_j : (\CC/F)_n \to (\CC/F)_{n+1}$ ($0 \le j \le n$) on each summand separately:
+\begin{itemize}
+    \item On $\CC_n$, the face and degeneracy maps are induced directly by the simplicial structure of $\CC_\bullet$.
+    \item On $S^1_n \wedge \DD_n$, for $0 < i \le n$, the face map $d_i$ is given by $d_i \wedge d_i : S^1_n \wedge \DD_n \to S^1_{n-1} \wedge \DD_{n-1}$, which applies $d_i : \DD_n \to \DD_{n-1}$ on each summand while folding the $(i-1)$-th and $i$-th copies of $\DD_{n-1}$ for $0 < i < n$ and collapsing the $n$-th copy to $*$ for $i = n$.
+    \item For $i = 0$, using the decomposition $S^1_n \cong \textbf{1} \vee S^1_{n-1}$ (splitting off the first non-basepoint element $1 \in S^1_n$), we identify
+    \[
+        (\CC/F)_n \cong \CC_n \vee \DD_n \vee \left(S^1_{n-1} \wedge \DD_n\right).
+    \]
+    The face map $d_0 : (\CC/F)_n \to (\CC/F)_{n-1}$ is then defined by applying $d_0 : \CC_n \to \CC_{n-1}$ on $\CC_n$, applying the composite $\DD_n \xto{F_n} \CC_n \xto{d_0} \CC_{n-1}$ on the isolated summand $\DD_n$ (followed by the fold map $\CC_{n-1} \vee \CC_{n-1} \to \CC_{n-1}$), and applying $\Id{S^1_{n-1}} \wedge d_0 : S^1_{n-1} \wedge \DD_n \to S^1_{n-1} \wedge \DD_{n-1}$ on the remaining summands.
+    \item For $0 \le j \le n$, the degeneracy map $s_j$ is induced on $S^1_n \wedge \DD_n$ by $s_j \wedge s_j : S^1_n \wedge \DD_n \to S^1_{n+1} \wedge \DD_{n+1}$, which applies $s_j : \DD_n \to \DD_{n+1}$ on each summand and includes $\bigvee_{k=1}^n \DD_{n+1}$ into $\bigvee_{k=1}^{n+1} \DD_{n+1}$ by skipping the $j$-th factor.
+\end{itemize}
+By construction, $\CC/F_\bullet$ comes equipped with a canonical inclusion $\CC_\bullet \to \CC/F_\bullet$ given levelwise by the inclusion of the first summand $\CC_n \hookrightarrow (\CC/F)_n$.
+We are now ready to state the localization theorem.
 
 \begin{theorem}[Theorem 2.10 in \cite{calle_combinatorial_2025}]
     Let $F : \DD_\bullet \to \CC_\bullet$ be a morphism of simplicial categories with covering families. Then there is a cofiber sequence
@@ -381,13 +470,23 @@ Given a morphism of simplicial categories with covering families, i.e., a natura
 
 In particular, there is a long exact sequence of $K$-groups
 \[ \cdots \to K_n(\CC_\bullet) \to K_n(\CC/F_\bullet) \to K_{n-1}(\DD) \to \cdots \]
-where $K_n(\CC_\bullet) = \pi_n(K(\CC_\bullet))$. This result allows a very useful direct consequence
+where $K_n(\CC_\bullet) = \pi_n(K(\CC_\bullet))$. This result allows a very useful direct consequence.
 
 \begin{corollary}
     Let $\CC$ be a category with covering families. The $K$-theory spectrum $K(\CC)$ is an $\omega$-spectrum.
 \end{corollary}
 \begin{proof}
-    Consider the functor of categories with covering families $\CC \to *$. Seen as simplicial categories with covering families
+    Consider the functor of categories with covering families $p: \CC \to *$. Seen as constant simplicial categories with covering families, the induced functor creates the simplicial category with covering families $(*/p)_\bullet$, which is such that $(*/p)_n = * \vee \left(S^1_n \wedge \CC\right) \cong S^1_n \wedge \CC$ at each simplicial level $n \ge 0$. Since $p$ maps every object of $\CC$ to $*$, the face and degeneracy maps of $(*/p)_\bullet$ coincide with those of $S^1_\bullet \wedge \CC$, so that $(*/p)_\bullet \cong S^1_\bullet \wedge \CC$. Consequently, at each spectrum level $k \ge 0$, we obtain
+    \[ K((*/p)_\bullet)_k \cong K(S^1_\bullet \wedge \CC)_k \cong K(\CC)_{k+1}, \]
+    using the identification $S^1_\bullet \wedge S^k_\bullet \cong S^{k+1}_\bullet$. Furthermore, $K(*) \simeq *$ because $\W{X \wedge *}$ is the trivial category for every finite pointed set $X$. 
+    Applying the localization theorem to $p : \CC \to *$ therefore yields a cofiber sequence of spectra
+    \[ K(\CC) \xto{K p} K(*) \to K((*/p)_\bullet),\]
+    which at every level $k \geq 1$ gives a homotopy fiber sequence $K(\CC)_k \to * \to K(\CC)_{k+1}$. Taking homotopy fibers, we obtain weak homotopy equivalences
+    \[
+        K(\CC)_k \xto{\sim} \Omega K(\CC)_{k+1}
+    \]
+    for all $k \ge 1$, showing that $K(\CC)$ is a positive $\Omega$-spectrum.
+
 \end{proof}
 
 \subsection[Recovering classical K-theory]{Recovering classical algebraic $K$-theory}
@@ -423,5 +522,104 @@ It remains to show that this structure does indeed recover the classical $K$-the
 \end{proposition}
 
 \begin{proof}
+    The proof will be similar to \cref{prop:EM-spectrum}
+
+    We construct a morphism of $\Gamma$-categories $\tau : \W{- \wedge \CC_R} \to \widehat{\mathcal{P}(R)}$. Let $(X,x_0) \in \op{\Gamma}$ be a finite pointed set. By definition, elements of $\W{X \wedge \CC_R}$ are finite families $\{[x_i, P_i]\}_{i \in I}$ of elements in $X \wedge \CC_R$. Recall elements of $\widehat{\mathcal{P}(R)}(X)$ is systems $\langle P_S ; \alpha_{S,T} \rangle$ with $S, T \subseteq X^\circ$ and $\alpha_{S,T} : P_{S \sqcup T} \to P_S \oplus P_T$ is an isomorphism for all disjoint $S,T \subseteq X^\circ$ fitting into obvious commutative diagrams, and $P_\varnothing = 0$. Define the element $\tau_X(\{[x_i, P_i]\}_{i \in I})$ by defining $P_{\{x\}} = \bigoplus_{\substack{i \in I \\ x_i = x}} P_i$ for singletons, setting $P_S := \bigoplus_{x \in S} P_{\{x\}}$ and $\alpha_{S,T} : P_{S \sqcup T} \to P_{S} \oplus P_{T}$ the obvious isomorphism
+    \[P_{S \sqcup T} = \bigoplus_{x \in S \sqcup T} P_{\{x\}} \cong \bigoplus_{x \in S} P_{\{x\}} \oplus \bigoplus_{y \in T} P_{\{y\}} = P_S \oplus P_T.\]
+    A map $f : \{[x_i, P_i]\}_{i \in I} \to \{[y_j, Q_j]\}_{j \in J}$ is given by a map $f : I \to J$ and maps $f_i : [x_i, P_i] \to [x_{f(i)}, Q_{f(i)}]$ with covering families $\{f_i : [x_i, P_i] \to [y_j, Q_j]\}_{i \in f^{-1}(j)}$ for all $j \in J$. By definition of the covering family structure in $X \wedge \CC_R$, the covering families are contained in a copy of $\CC_R$ (including the basepoint). As such, the only possible values of $x_i$ are $y_j$ or $x_0$, for any $i \in f^{-1}(j)$. Such a covering family expresses $Q_j$ as $\bigoplus_{i \in f^{-1}(j)} P_i$, where $P_i = 0$ if $x_i = x_0$. As such, the map $\tau_X(f) : \langle P_S; \alpha_{S,T} \rangle \to \langle Q_S; \beta_{S,T} \rangle$ is induced by the isomorphisms
+    \[ Q_{\{x\}} = \bigoplus_{\substack{j \in J \\ x_j = x}} Q_j \cong \bigoplus_{\substack{j \in J \\ x_j = x}} \bigoplus_{i \in f^{-1}(j)} P_i \cong \bigoplus_{\substack{i \in I\\ x_i = x}} P_i \cong P_{\{ x \}}.\]
+    The second-to-last isomorphism makes use of all covering elements of $Q_j$ are in the same copy of $\CC_R$ in $X \wedge \CC_R$, except for some copies of the trivial $R$-module $0$.
+
+    To verify that $\tau : \W{- \wedge \CC_R} \to \widehat{\mathcal{P}(R)}$ is a natural transformation, let $\varphi : (X, x_0) \to (Y, y_0)$ be a pointed map in $\FinSet_*$. We must check that the diagram
+    % https://q.uiver.app/#q=WzAsNCxbMCwwLCJcXFd7WCBcXHdlZGdlIFxcQ0NfUn0iXSxbMSwwLCJcXHdpZGVoYXR7XFxtYXRoY2Fse1B9KFIpfShYKSJdLFswLDEsIlxcV3tZIFxcd2VkZ2UgXFxDQ19SfSJdLFsxLDEsIlxcd2lkZWhhdHtcXG1hdGhjYWx7UH0oUil9KFkpIl0sWzAsMSwiXFx0YXVfWCJdLFswLDIsIlxcV3tcXHZhcnBoaV8qfSIsMl0sWzIsMywiXFx0YXVfWSIsMl0sWzEsMywiXFxoYXR7XFx2YXJwaGl9Il1d
+    \[\begin{tikzcd}
+        {\W{X \wedge \CC_R}} & {\widehat{\mathcal{P}(R)}(X)} \\
+        {\W{Y \wedge \CC_R}} & {\widehat{\mathcal{P}(R)}(Y)}
+        \arrow["{\tau_X}", from=1-1, to=1-2]
+        \arrow["{\W{\varphi_*}}"', from=1-1, to=2-1]
+        \arrow["{\hat{\varphi}}", from=1-2, to=2-2]
+        \arrow["{\tau_Y}"', from=2-1, to=2-2]
+    \end{tikzcd}\]
+    commutes up to canonical natural isomorphism (and strictly upon fixing compatible orderings of direct sums).
+
+    Let $\mathcal{A} = \{[x_i, P_i]\}_{i \in I}$ be an object of $\W{X \wedge \CC_R}$. Writing $\tau_X(\mathcal{A}) = \langle P_S ; \alpha_{S,T} \rangle$, the induced functor $\hat{\varphi} : \widehat{\mathcal{P}(R)}(X) \to \widehat{\mathcal{P}(R)}(Y)$ sends $\tau_X(\mathcal{A})$ to the system $\langle \tilde{P}_U ; \tilde{\alpha}_{U,V} \rangle$ given for $U \subseteq Y^\circ$ by
+    \[
+        \tilde{P}_U = P_{\varphi^{-1}(U)} = \bigoplus_{x \in \varphi^{-1}(U)} \bigoplus_{\substack{i \in I \\ x_i = x}} P_i \cong \bigoplus_{\substack{i \in I \\ \varphi(x_i) \in U}} P_i.
+    \]
+    On the other hand, the functor $\W{\varphi_*} : \W{X \wedge \CC_R} \to \W{Y \wedge \CC_R}$ sends $\mathcal{A}$ to the collection $\{[\varphi(x_i), P_i]\}_{i \in I'}$, where $I' = \{i \in I \mid \varphi(x_i) \neq y_0\}$ (as terms with $\varphi(x_i) = y_0$ map to the basepoint of $Y \wedge \CC_R$ and are omitted in $\W{Y \wedge \CC_R}$). Applying $\tau_Y$ yields the system $\langle P'_U ; \alpha'_{U,V} \rangle$ with
+    \[
+        P'_U = \bigoplus_{y \in U} \bigoplus_{\substack{i \in I' \\ \varphi(x_i) = y}} P_i = \bigoplus_{y \in U} \bigoplus_{\substack{i \in I \\ \varphi(x_i) = y}} P_i \cong \bigoplus_{\substack{i \in I \\ \varphi(x_i) \in U}} P_i,
+    \]
+    since $y \in U \subseteq Y^\circ$ automatically implies $y \neq y_0$. The canonical associativity isomorphisms of direct sums $\tilde{P}_U \xto{\cong} P'_U$ commute with the decomposition isomorphisms $\tilde{\alpha}_{U,V}$ and $\alpha'_{U,V}$, giving a canonical isomorphism $\hat{\varphi}(\tau_X(\mathcal{A})) \cong \tau_Y(\W{\varphi_*}(\mathcal{A}))$ in $\widehat{\mathcal{P}(R)}(Y)$.
+
+    Similarly, let $f : \{[x_i, P_i]\}_{i \in I} \to \{[x'_j, Q_j]\}_{j \in J}$ be a morphism in $\W{X \wedge \CC_R}$, given by a map $f : I \to J$ and covering families $\{f_i : [x_i, P_i] \to [x'_j, Q_j]\}_{i \in f^{-1}(j)}$ for all $j \in J$. Since $[x_i, P_i]$ and $[x'_j, Q_j]$ are non-basepoint objects of $X \wedge \CC_R$, any morphism between them requires $x_i = x'_j$. In particular, whenever $\varphi(x'_j) = y_0$, every $i \in f^{-1}(j)$ also satisfies $\varphi(x_i) = y_0$; thus $\W{\varphi_*}(f)$ is obtained by restricting $f$ to $I' \to J'$, where $J' = \{j \in J \mid \varphi(x'_j) \neq y_0\}$. For any $U \subseteq Y^\circ$, the component $(\hat{\varphi}(\tau_X(f)))_U = (\tau_X(f))_{\varphi^{-1}(U)}$ is induced by the covering isomorphisms
+    \[
+        \bigoplus_{x \in \varphi^{-1}(U)} \bigoplus_{\substack{i \in I \\ x_i = x}} P_i \xto{\cong} \bigoplus_{x \in \varphi^{-1}(U)} \bigoplus_{\substack{j \in J \\ x'_j = x}} Q_j,
+    \]
+    which under the canonical direct sum identifications agrees with the component $(\tau_Y(\W{\varphi_*}(f)))_U$ induced by the same covering families indexed over $y \in U$. Hence $\hat{\varphi} \circ \tau_X$ and $\tau_Y \circ \W{\varphi_*}$ are canonically naturally isomorphic, showing that $\tau$ is a morphism of $\Gamma$-categories.
+
+    As we have constructed a morphism $\tau : \W{- \wedge \CC_R} \to \widehat{\mathcal{P}(R)}$, there is an induced map on the corresponding spectra. By definition, the spectrum associated to $\W{- \wedge \CC_R}$ is $K(\CC_R)$. On the other hand, the spectrum associated to $\widehat{\mathcal{P}(R)}$ is known to be $K(R)$ (as is mentioned e.g. in \cite[Introduction]{Mandell2010Jan} %change citation to tobias lenz, global homotopy theory
+    ). 
     
+    We will show the induced map on spectra is an equivalence using Quillen's Theorem A. Let $(X, x_0)$ be a finite pointed set and consider the map $\tau_X : \W{X \wedge \CC_R} \to \widehat{\mathcal{P}(R)}$. Let $\langle P_S; \alpha_{S,T}\rangle \in \Ob{\widehat{\mathcal{P}(R)}}$. To show that the comma category
+    \[\tau_X / \langle P_S;\alpha_{S,T}\rangle\]
+    is contractible, we will show that it has a terminal object.
+
+    For this, consider the object
+    \[\mathcal{A}=\{[x,P_{\{x\}}]\}_{x\in X^\circ},\]
+    where any zero modules are omitted, since they correspond to the
+    distinguished basepoint in $X\wedge\CC_R$.
+
+    By the coherence conditions satisfied by the isomorphisms $\alpha_{S,T}$, we can construct, for every $S\subseteq X^\circ$, a canonical isomorphism
+    \[\delta_S: P_S \xto{\cong} \bigoplus_{x\in S} P_{\{x\}}.\]
+    Indeed, these isomorphisms are obtained by repeatedly applying the maps $\alpha_{S,T}$ to extract elements of $S$ one after another. 
+    The independence of the order in which the elements of $S$ are taken follows from the associativity and symmetry diagrams in the definition of $\widehat{\mathcal{P}(R)}(X)$. 
+    For $S=\varnothing$, we take the identity of the zero module.
+
+    Consequently, the maps
+    \[\eta_S:=\delta_S^{-1}\]
+    define an isomorphism
+    \[ \eta: \tau_X(\mathcal{A}) \xto{\cong} \langle P_S;\alpha_{S,T}\rangle \]
+    in $\widehat{\mathcal{P}(R)}(X)$. In particular, $(\mathcal{A},\eta)$ is an object of the comma category.
+
+    We claim that this object is terminal.
+
+    Let $(\mathcal{B},\theta)$ be an arbitrary object of the comma category, where
+    \[ \mathcal{B}=\{[x_i,Q_i]\}_{i\in I} \]
+    and
+    \[\theta:\tau_X(\mathcal{B}) \to \langle P_S;\alpha_{S,T}\rangle\]
+    is a morphism in $\widehat{\mathcal{P}(R)}(X)$.
+
+    Since $\mathcal{P}(R)$ is the category of finitely generated projective modules and isomorphisms, $\theta$ is an isomorphism.
+    In particular, for every $x\in X^\circ$, its component at the singleton $\{x\}$ is an isomorphism
+    \[ \theta_{\{x\}}: \bigoplus_{\substack{i\in I\\x_i=x}} Q_i \xto{\cong} P_{\{x\}}.\]
+
+    Restricting this isomorphism to each summand gives maps
+    \[g_i: Q_i \to P_{\{x\}}.\]
+    Since $\theta_{\{x\}}$ is an isomorphism, these maps are split monomorphisms and their images give a direct sum decomposition of $P_{\{x\}}$. Thus, for each $x$, the family
+    \[\left\{g_i:Q_i \to P_{\{x\}}\right\}_{i \in I : x_i=x}\]
+    is a covering family in $\CC_R$.
+
+    It follows that the maps $g_i$, together with the assignment $[x_i,Q_i] \mapsto [x_i,P_{\{x_i\}}]$ define a morphism
+    \[g: \mathcal{B} \to \mathcal{A}\]
+    in $\W{X\wedge\CC_R}$.
+
+    By construction, the morphisms $\eta\circ\tau_X(g)$ and $\theta$ agree on every singleton component. Since morphisms in $\widehat{\mathcal{P}(R)}(X)$ must commute with the decomposition isomorphisms $\alpha_{S,T}$, their components on arbitrary subsets $S\subseteq X^\circ$ are determined by their components on singletons. Hence,
+    \[ \eta\circ\tau_X(g)=\theta. \]
+    Therefore, $g$ defines a morphism
+    \[ (\mathcal{B},\theta) \to (\mathcal{A},\eta) \]
+    in the comma category.
+
+    Finally, this morphism is unique. Indeed, a morphism in $X\wedge\CC_R$ between two non-distinguished objects can only exist when their $X$-coordinates agree. Consequently, the object assignment of any morphism $\mathcal{B}\to\mathcal{A}$ is forced. Moreover, the condition $\eta\circ\tau_X(g)=\theta$ forces its component maps to be precisely the restrictions of the maps $\theta_{\{x\}}$ to the corresponding summands.
+
+    Thus, $(\mathcal{A},\eta)$ is terminal in the comma category.
+    In particular,
+    \[\catreal{\tau_X/\langle P_S;\alpha_{S,T}\rangle}\]
+    is contractible.
+
+    By Quillen's Theorem A, $\tau_X$ therefore induces a weak homotopy equivalence
+    \[\catreal{\W{X\wedge\CC_R}} \xto{\sim} \catreal{\widehat{\mathcal{P}(R)}(X)}.\]
+
+    Since this holds for every finite pointed set $X$, the induced map of associated spectra is an equivalence. We conclude that
+    \[ K(\CC_R)\simeq K(R). \]
 \end{proof}

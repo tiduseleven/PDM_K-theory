@@ -33,3 +33,9 @@ Making good use of \cref{theorem:devissage}, we may gather information about the
     The category $\FinGraph_{\leq n}$ with the covering family structure described above has refinements and each graph $(V,E, \delta) \in \Ob{\FinGraph_{\leq n}}$ admits a cover by elements of $\FinGraph_{\leq 1}$. In particular, there is an equivalence of spectra
     \[ K(\FinGraph_{\leq n}) \simeq K(\FinGraph_{\leq 1}).\]
 \end{proposition}
+
+\begin{proof}
+    Two covering families $\{G_i \to G\}_{i \in I}$ and $\{H_j \to G\}_{j \in J}$ of a same graph in $\FinGraph_{\leq n}$ have a common refinement given by taking all possible intersections $\{G_i \cup H_j \to G\}_{i \in I, j \in J}$, so $\FinGraph_{\leq n}$ has refinements. Furthermore, a graph $G \in \Ob{\FinGraph_{\leq n}}$ admits a covering family consisting only of graphs in $\FinGraph_{\leq 1}$ by covering each edge with a copy of the graph $* \text{ --- } *$ and each isolated vertex with a copy of the graph $*$. Thus, Dévissage applies and gives the equivalence of spectra.
+\end{proof}
+
+To understand the spectrum associated to the category with covering families $\FinGraph_{\leq 1}$,
