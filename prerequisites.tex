@@ -471,15 +471,25 @@ To build spectra over topological spaces, simplicial sets, or more general model
         \rho_A &: A \otimes I \xto{\cong} A && \text{(right unitor)},
     \end{align*}
     such that for all objects $A, B, C, D \in \Ob{\CC}$, the \emph{pentagon diagram}
-    \[\begin{tikzcd}[column sep=small]
-        & {(A \otimes B) \otimes (C \otimes D)} \arrow[dr, "{\alpha_{A,B,C \otimes D}}"] & \\
-        {((A \otimes B) \otimes C) \otimes D} \arrow[ur, "{\alpha_{A \otimes B, C, D}}"] \arrow[d, "{\alpha_{A,B,C} \otimes \Id{D}}"'] && {A \otimes (B \otimes (C \otimes D))} \\
-        {(A \otimes (B \otimes C)) \otimes D} \arrow[rr, "{\alpha_{A, B \otimes C, D}}"'] && {A \otimes ((B \otimes C) \otimes D)} \arrow[u, "{\Id{A} \otimes \alpha_{B,C,D}}"']
+    % https://q.uiver.app/#q=WzAsNSxbMSwwLCIoQSBcXG90aW1lcyBCKSBcXG90aW1lcyAoQyBcXG90aW1lcyBEKSJdLFswLDEsIigoQSBcXG90aW1lcyBCKSBcXG90aW1lcyBDKSBcXG90aW1lcyBEIl0sWzIsMSwiQSBcXG90aW1lcyAoQiBcXG90aW1lcyAoQyBcXG90aW1lcyBEKSkiXSxbMCwyLCIoQSBcXG90aW1lcyAoQiBcXG90aW1lcyBDKSkgXFxvdGltZXMgRCJdLFsyLDIsIkEgXFxvdGltZXMgKChCIFxcb3RpbWVzIEMpIFxcb3RpbWVzIEQpIl0sWzAsMiwiXFxhbHBoYV97QSxCLEMgXFxvdGltZXMgRH0iXSxbMSwwLCJcXGFscGhhX3tBIFxcb3RpbWVzIEIsIEMsIER9Il0sWzEsMywiXFxhbHBoYV97QSxCLEN9IFxcb3RpbWVzIFxcSWR7RH0iLDJdLFszLDQsIlxcYWxwaGFfe0EsIEIgXFxvdGltZXMgQywgRH0iLDJdLFs0LDIsIlxcSWR7QX0gXFxvdGltZXMgXFxhbHBoYV97QixDLER9IiwyXV0=
+    \[\begin{tikzcd}[ampersand replacement=\&,cramped]
+        \& {(A \otimes B) \otimes (C \otimes D)} \& \\
+        {((A \otimes B) \otimes C) \otimes D} \&\& {A \otimes (B \otimes (C \otimes D))} \\
+        {(A \otimes (B \otimes C)) \otimes D} \&\& {A \otimes ((B \otimes C) \otimes D)}
+        \arrow["{\alpha_{A,B,C \otimes D}}", from=1-2, to=2-3]
+        \arrow["{\alpha_{A \otimes B, C, D}}", from=2-1, to=1-2]
+        \arrow["{\alpha_{A,B,C} \otimes \Id{D}}"', from=2-1, to=3-1]
+        \arrow["{\alpha_{A, B \otimes C, D}}"', from=3-1, to=3-3]
+        \arrow["{\Id{A} \otimes \alpha_{B,C,D}}"', from=3-3, to=2-3]
     \end{tikzcd}\]
     and the \emph{triangle diagram}
-    \[\begin{tikzcd}[column sep=normal]
-        {(A \otimes I) \otimes B} \arrow[rr, "{\alpha_{A,I,B}}"] \arrow[dr, "{\rho_A \otimes \Id{B}}"'] && {A \otimes (I \otimes B)} \arrow[dl, "{\Id{A} \otimes \lambda_B}"] \\
-        & {A \otimes B} &
+    % https://q.uiver.app/#q=WzAsMyxbMCwwLCIoQSBcXG90aW1lcyBJKSBcXG90aW1lcyBCIl0sWzIsMCwiQSBcXG90aW1lcyAoSSBcXG90aW1lcyBCKSJdLFsxLDEsIkEgXFxvdGltZXMgQiJdLFswLDEsIlxcYWxwaGFfe0EsSSxCfSJdLFswLDIsIlxccmhvX0EgXFxvdGltZXMgXFxJZHtCfSIsMl0sWzEsMiwiXFxJZHtBfSBcXG90aW1lcyBcXGxhbWJkYV9CIl1d
+    \[\begin{tikzcd}[ampersand replacement=\&,cramped]
+        {(A \otimes I) \otimes B} \&\& {A \otimes (I \otimes B)} \\
+        \& {A \otimes B}
+        \arrow["{\alpha_{A,I,B}}", from=1-1, to=1-3]
+        \arrow["{\rho_A \otimes \Id{B}}"', from=1-1, to=2-2]
+        \arrow["{\Id{A} \otimes \lambda_B}", from=1-3, to=2-2]
     \end{tikzcd}\]
     commute.
 \end{definition}
@@ -496,9 +506,16 @@ It is often the case that the monoidal product behaves symmetrically, i.e., that
         \item (Involution) $\tau_{B,A} \circ \tau_{A,B} = \Id{A \otimes B}$,
         \item (Unit compatibility) $\rho_A = \lambda_A \circ \tau_{A, I}$,
         \item (Hexagon identity) the diagram
-        \[\begin{tikzcd}[column sep=large]
-            {(A \otimes B) \otimes C} \arrow[r, "{\alpha_{A,B,C}}"] \arrow[d, "{\tau_{A,B} \otimes \Id{C}}"'] & {A \otimes (B \otimes C)} \arrow[r, "{\tau_{A, B \otimes C}}"] & {(B \otimes C) \otimes A} \arrow[d, "{\alpha_{B,C,A}}"] \\
-            {(B \otimes A) \otimes C} \arrow[r, "{\alpha_{B,A,C}}"'] & {B \otimes (A \otimes C)} \arrow[r, "{\Id{B} \otimes \tau_{A,C}}"'] & {B \otimes (C \otimes A)}
+        % https://q.uiver.app/#q=WzAsNixbMCwwLCIoQSBcXG90aW1lcyBCKSBcXG90aW1lcyBDIl0sWzEsMCwiQSBcXG90aW1lcyAoQiBcXG90aW1lcyBDKSJdLFsyLDAsIihCIFxcb3RpbWVzIEMpIFxcb3RpbWVzIEEiXSxbMCwxLCIoQiBcXG90aW1lcyBBKSBcXG90aW1lcyBDIl0sWzEsMSwiQiBcXG90aW1lcyAoQSBcXG90aW1lcyBDKSJdLFsyLDEsIkIgXFxvdGltZXMgKEMgXFxvdGltZXMgQSkiXSxbMCwxLCJcXGFscGhhX3tBLEIsQ30iXSxbMCwzLCJcXHRhdV97QSxCfSBcXG90aW1lcyBcXElke0N9IiwyXSxbMSwyLCJcXHRhdV97QSwgQiBcXG90aW1lcyBDfSJdLFsyLDUsIlxcYWxwaGFfe0IsQyxBfSJdLFszLDQsIlxcYWxwaGFfe0IsQSxDfSIsMl0sWzQsNSwiXFxJZHtCfSBcXG90aW1lcyBcXHRhdV97QSxDfSIsMl1d
+        \[\begin{tikzcd}[ampersand replacement=\&,cramped]
+            {(A \otimes B) \otimes C} \& {A \otimes (B \otimes C)} \& {(B \otimes C) \otimes A} \\
+            {(B \otimes A) \otimes C} \& {B \otimes (A \otimes C)} \& {B \otimes (C \otimes A)}
+            \arrow["{\alpha_{A,B,C}}", from=1-1, to=1-2]
+            \arrow["{\tau_{A,B} \otimes \Id{C}}"', from=1-1, to=2-1]
+            \arrow["{\tau_{A, B \otimes C}}", from=1-2, to=1-3]
+            \arrow["{\alpha_{B,C,A}}", from=1-3, to=2-3]
+            \arrow["{\alpha_{B,A,C}}"', from=2-1, to=2-2]
+            \arrow["{\Id{B} \otimes \tau_{A,C}}"', from=2-2, to=2-3]
         \end{tikzcd}\]
         commutes.
     \end{enumerate}
