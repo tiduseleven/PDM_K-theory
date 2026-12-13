@@ -221,8 +221,9 @@ Many of the fundamental topological spaces may be modelled as simplicial sets, a
 \end{example}
 
 \begin{example}[The $n$-dimensional simplicial sphere]
-    
+    The $n$-dimensional simplicial sphere is the simplicial set $S_{\bullet}^n$ which has a single non-degenerate simplex in degrees $0$ and $n$. In particular the $0$-dimensional simplicial sphere has two non-degenerate simplices in degree $0$.
 \end{example}
+
 \begin{example}[Discrete categories, continued]\label{example:discrete_cat_realisation}
     Recall the nerve of the category $U(X)$ for a set $X$ is given degree-wise by $k$-fold copies of the identities. In particular, every simplex in degree greater or equal to $1$ is degenerate. As a consequence, $\catreal{U(X)}$ may be obtained as the disjoint union of its $0$-simplices, meaning it is precisely the set $X$ with the discrete topology.
 \end{example}
@@ -271,6 +272,8 @@ Since simplicial sets form a category, we may naturally consider functors from $
     \[ (X_\bullet)_\bullet : \op{\Delta} \to \sSet, \]
     or a functor
     \[ X_{\bullet, \bullet} : \op{\Delta} \times \op{\Delta} \to \Set. \]
+
+    The morphism induced by $(\delta_i, \delta_j) : (\textbf{m}, \textbf{n}) \to (\textbf{m + 1}, \textbf{n + 1})$ is denoted $d_{i,j} : X_{m+1, n+1} \to X_{m, n}$. Likewise, $(\sigma_i, \sigma_j) : (\textbf{m}, \textbf{n}) \to (\textbf{m - 1} , \textbf{n - 1})$ induces a morphism $s_{i,j} : X_{m-1, n-1} \to X_{m,n}$.
 \end{propdef}
 \begin{proof}
 Recall there is a natural isomorphism of functor categories 
@@ -282,14 +285,22 @@ proving both definitions are equivalent.
 
 Naturally, the construction may be iterated to obtain \emph{multisimplicial sets}.
 
-\subsection{Spectra}
-
-\subsubsection{Motivation}
-While the world of topological spaces is quite intuitive, it suffers from pathological issues that one may want to avoid. Let us first recall the definitions of fibrations and cofibrations.
+Thinking of a bisimplicial set as a functor $X_{\bullet, \bullet} : \op{\Delta} \times \op{\Delta} \to \Set$, there are morphisms $d_{i,i} : X_{n+1,n+1} \to X_{n,n}$ and $s_{i,i} : X_{n-1,n-1} \to X_{n,n}$, hinting at a simplicial set structure.
 
 \begin{definition}
-    Let $ $
+    The \emph{diagonal} of a bisimplicial $X_{\bullet, \bullet} : \op{\Delta} \times \op{\Delta} \to \Set$ is the simplicial set
+    \[ \diag{X_{\bullet, \bullet}}_\bullet : \op{\Delta} \to \Set \]
+    whose $n$-simplices are $\diag{X_{\bullet, \bullet}}_n = X_{n,n}$. The face maps are $d_i := d_{i,i} : X_{n+1,n+1} \to X_{n,n}$ and the degeneracy maps are $s_i := s_{i,i} : X_{n-1,n-1} \to X_{n,n}$.
 \end{definition}
+
+The process may naturally be expanded to multisimplicial sets, and furthermore allows their geometric realization.
+
+\begin{definition}
+    The \emph{geometric realization} of a bisimplicial set $X_{\bullet, \bullet} : \op{\Delta} \times \op{\Delta} \to \Set$ is the topological space
+    \[ \abs{X_{\bullet, \bullet}} := \abs{\diag{X_{\bullet, \bullet}}}. \]
+\end{definition}
+
+\subsection{Spectra}
 
 \subsubsection{A model is all you need}
 While the link between topological spaces and simplicial sets is already clear from the adjunction between geometric realization and the singular set functor, the resemblance goes far beyond. In fact, \emph{model categories} axiomatize their key properties, and are an essential tool in algebraic topology.
@@ -417,6 +428,145 @@ Simplicial sets can also be equipped with a model structure as follows.
     The category $\sSet$, with weak equivalences, cofibrations and fibrations described as above, form a model category.
 \end{fact}
 
-\subsubsection{Symmetric spectra}
-While both topological spaces and simplicial sets have a model structure, they fail to inherit 
+Just as pointed objects arise naturally in any category with a terminal object, the category of pointed objects of a model category inherits a canonical model structure from the underlying category.
 
+\begin{proposition}
+    Let $\CC$ be a model category with terminal object $1$, and let $\CC_* := 1 \downarrow \CC$ denote its category of pointed objects. Define a morphism $f : (C, c_0) \to (D, d_0)$ in $\CC_*$ to be a weak equivalence, fibration, or cofibration if and only if the underlying morphism $f : C \to D$ is a weak equivalence, fibration, or cofibration in $\CC$, respectively. With these classes, $\CC_*$ is a model category.
+\end{proposition}
+
+\begin{proof}
+    First, $\CC_*$ possesses all small limits and colimits: the forgetful functor $U : \CC_* \to \CC$ creates limits (equipping a limit in $\CC$ with the canonical morphism from $1$ induced by its universal property) as well as non-empty connected colimits, while coproducts in $\CC_*$ are given by pushouts under $1$ in $\CC$, namely $(C, c_0) \vee (D, d_0) = C \amalg_1 D$. Note also that $(1, \Id{1})$ is a zero object in $\CC_*$, meaning it is simultaneously initial and terminal.
+
+    Because $U$ is faithful and preserves compositions and retracts, the 2-out-of-3 property and closure under retracts in $\CC_*$ follow immediately from the corresponding axioms in $\CC$.
+
+    For the lifting properties, consider a commutative square in $\CC_*$ of the form
+    % https://q.uiver.app/#q=WzAsNCxbMCwwLCIoQSwgYV8wKSJdLFsxLDAsIihYLCB4XzApIl0sWzAsMSwiKEIsIGJfMCkiXSxbMSwxLCIoWSwgeV8wKSwiXSxbMCwxLCJmIl0sWzAsMiwiaSIsMl0sWzEsMywicCJdLFsyLDMsImciLDJdXQ==
+\[\begin{tikzcd}
+	{(A, a_0)} & {(X, x_0)} \\
+	{(B, b_0)} & {(Y, y_0),}
+	\arrow["f", from=1-1, to=1-2]
+	\arrow["i"', from=1-1, to=2-1]
+	\arrow["p", from=1-2, to=2-2]
+	\arrow["g"', from=2-1, to=2-2]
+\end{tikzcd}\]
+    where $i$ is a cofibration and $p$ is a trivial fibration (or $i$ is a trivial cofibration and $p$ is a fibration). Applying $U$ yields a lift $h : B \to X$ in $\CC$ satisfying $h \circ i = f$ and $p \circ h = g$. Since $i$ and $f$ are pointed maps, we compute
+    \[ h \circ b_0 = h \circ (i \circ a_0) = (h \circ i) \circ a_0 = f \circ a_0 = x_0, \]
+    so $h : (B, b_0) \to (X, x_0)$ is a morphism in $\CC_*$.
+
+    Finally, for the factorization axioms, let $f : (C, c_0) \to (D, d_0)$ be a morphism in $\CC_*$ and apply the first functorial factorization $(\alpha, \beta)$ of $\CC$ to $U(f)$ to obtain $C \xto{\alpha(f)} E \xto{\beta(f)} D$, where $\alpha(f)$ is a cofibration and $\beta(f)$ is a trivial fibration. Setting $e_0 := \alpha(f) \circ c_0 : 1 \to E$ turns $(E, e_0)$ into a pointed object. By definition, $\alpha(f) : (C, c_0) \to (E, e_0)$ is a pointed map, and
+    \[ \beta(f) \circ e_0 = \beta(f) \circ \alpha(f) \circ c_0 = f \circ c_0 = d_0, \]
+    so $\beta(f) : (E, e_0) \to (D, d_0)$ is also a pointed map. Applying the same argument to the second functorial factorization $(\gamma, \delta)$ completes the proof.
+\end{proof}
+
+In particular, both the category of pointed topological spaces $\Top_*$ and the category of pointed simplicial sets $\sSet_*$ inherit model structures from $\Top$ and $\sSet$. Note that an object $(C, c_0) \in \Ob{\CC_*}$ is cofibrant if and only if $c_0 : 1 \to C$ is a cofibration in $\CC$; consequently, every pointed simplicial set is cofibrant in $\sSet_*$, whereas a pointed topological space $(X, x_0)$ is cofibrant in $\Top_*$ if and only if $\{x_0\} \hookrightarrow X$ is a cofibration (for example, when $X$ is a CW-complex with $0$-cell $x_0$).
+
+\subsubsection{Monoidal categories}
+To build spectra over topological spaces, simplicial sets, or more general model categories, we need an abstract framework capturing tensor-like products and their coherence properties.
+
+\begin{definition}
+    A \emph{monoidal category} $(\CC, \otimes, I, \alpha, \lambda, \rho)$ consists of a category $\CC$, a bifunctor $\otimes : \CC \times \CC \to \CC$ called the \emph{monoidal product}, a \emph{monoidal unit} $I \in \Ob{\CC}$, and natural isomorphisms
+    \begin{align*}
+        \alpha_{A,B,C} &: (A \otimes B) \otimes C \xto{\cong} A \otimes (B \otimes C) && \text{(associator)}, \\
+        \lambda_A &: I \otimes A \xto{\cong} A && \text{(left unitor)}, \\
+        \rho_A &: A \otimes I \xto{\cong} A && \text{(right unitor)},
+    \end{align*}
+    such that for all objects $A, B, C, D \in \Ob{\CC}$, the \emph{pentagon diagram}
+    \[\begin{tikzcd}[column sep=small]
+        & {(A \otimes B) \otimes (C \otimes D)} \arrow[dr, "{\alpha_{A,B,C \otimes D}}"] & \\
+        {((A \otimes B) \otimes C) \otimes D} \arrow[ur, "{\alpha_{A \otimes B, C, D}}"] \arrow[d, "{\alpha_{A,B,C} \otimes \Id{D}}"'] && {A \otimes (B \otimes (C \otimes D))} \\
+        {(A \otimes (B \otimes C)) \otimes D} \arrow[rr, "{\alpha_{A, B \otimes C, D}}"'] && {A \otimes ((B \otimes C) \otimes D)} \arrow[u, "{\Id{A} \otimes \alpha_{B,C,D}}"']
+    \end{tikzcd}\]
+    and the \emph{triangle diagram}
+    \[\begin{tikzcd}[column sep=normal]
+        {(A \otimes I) \otimes B} \arrow[rr, "{\alpha_{A,I,B}}"] \arrow[dr, "{\rho_A \otimes \Id{B}}"'] && {A \otimes (I \otimes B)} \arrow[dl, "{\Id{A} \otimes \lambda_B}"] \\
+        & {A \otimes B} &
+    \end{tikzcd}\]
+    commute.
+\end{definition}
+
+The commutative diagrams express both that the monoidal product should be associative in a coherent way, and that the monoidal unit should indeed behave like a unit for the monoidal product.
+
+It is often the case that the monoidal product behaves symmetrically, i.e., that $A \otimes B$ and $B \otimes A$ are naturally isomorphic. To formalize this correctly, that natural isomorphism must furthermore respect the monoidal structure.
+
+\begin{definition}
+    A monoidal category $(\CC, \otimes, I, \alpha, \lambda, \rho)$ is called \emph{symmetric} if it is equipped with a natural isomorphism
+    \[ \tau_{A,B} : A \otimes B \xto{\cong} B \otimes A \qquad \text{(symmetry)} \]
+    satisfying the following coherence conditions for all $A, B, C \in \Ob{\CC}$:
+    \begin{enumerate}
+        \item (Involution) $\tau_{B,A} \circ \tau_{A,B} = \Id{A \otimes B}$,
+        \item (Unit compatibility) $\rho_A = \lambda_A \circ \tau_{A, I}$,
+        \item (Hexagon identity) the diagram
+        \[\begin{tikzcd}[column sep=large]
+            {(A \otimes B) \otimes C} \arrow[r, "{\alpha_{A,B,C}}"] \arrow[d, "{\tau_{A,B} \otimes \Id{C}}"'] & {A \otimes (B \otimes C)} \arrow[r, "{\tau_{A, B \otimes C}}"] & {(B \otimes C) \otimes A} \arrow[d, "{\alpha_{B,C,A}}"] \\
+            {(B \otimes A) \otimes C} \arrow[r, "{\alpha_{B,A,C}}"'] & {B \otimes (A \otimes C)} \arrow[r, "{\Id{B} \otimes \tau_{A,C}}"'] & {B \otimes (C \otimes A)}
+        \end{tikzcd}\]
+        commutes.
+    \end{enumerate}
+    Furthermore, $\CC$ is called \emph{closed symmetric monoidal} if for every $B \in \Ob{\CC}$, the functor $- \otimes B : \CC \to \CC$ admits a right adjoint $[B, -] : \CC \to \CC$, called the \emph{internal Hom}.
+\end{definition}
+
+The simplest source of symmetric monoidal categories comes from categorical products.
+
+\begin{proposition}
+    Let $\CC$ be a category with all finite products and a terminal object $1$. Then $(\CC, \times, 1)$ is a symmetric monoidal category, with associators, unitors, and symmetry uniquely determined by the universal property of products.
+\end{proposition}
+
+\begin{proof}
+    For any $A, B, C \in \Ob{\CC}$, the projections onto $A$, $B$, and $C$ exhibit both $(A \times B) \times C$ and $A \times (B \times C)$ as categorical products of $(A, B, C)$; the universal property yields a unique canonical isomorphism $\alpha_{A,B,C} : (A \times B) \times C \xto{\cong} A \times (B \times C)$ commuting with the projections. Similarly, the projections $1 \times A \to A$ and $A \times 1 \to A$ are isomorphisms (with inverses induced by $A \to 1$ and $\Id{A}$), providing $\lambda_A$ and $\rho_A$, while swapping the projections gives $\tau_{A,B} : A \times B \xto{\cong} B \times A$. Because all legs of the pentagon, triangle, and hexagon diagrams commute with the canonical projections to the individual factors, uniqueness in the universal property of products guarantees that every coherence diagram commutes.
+\end{proof}
+
+A category equipped with a monoidal structure coming from finite products is called a \emph{cartesian} monoidal category.
+Applying this construction immediately equips unpointed simplicial sets and unpointed topological spaces with symmetric monoidal structures:
+\begin{itemize}
+    \item \textbf{Unpointed simplicial sets:} Since limits in $\sSet$ are computed degree-wise, $(\sSet, \times, \Delta^0_\bullet)$ is a Cartesian symmetric monoidal category. It is also closed, with internal Hom given degree-wise by $\Hom[\sSet]{X_\bullet}{Y_\bullet}_n = \Hom[\sSet]{X_\bullet \times \Delta^n_\bullet}{Y_\bullet}$.
+    \item \textbf{Unpointed topological spaces:} Equipped with the product topology and terminal object $\{*\}$, $(\Top, \times, \{*\})$ is a Cartesian symmetric monoidal category. (To ensure closedness, one typically replaces $\Top$ by the category of compactly generated weakly Hausdorff spaces, in which $- \times Y$ is always left adjoint to the compact-open mapping space functor.)
+\end{itemize}
+
+For pointed objects, the categorical product is no longer compatible with the monoidal unit (since the terminal object is also initial, so $1 \times X \cong X$ fails to absorb the basepoint properly). Instead, the smash product plays the role of the tensor product.
+
+\begin{definition}
+    Let $\CC$ be a closed symmetric monoidal category with finite limits and colimits and let $*$ be its terminal object. The \emph{smash product} of two pointed objects $(X,x_0), (Y, y_0) \in \Ob{\CC_*}$ is given by the pushout of the diagram
+    % https://q.uiver.app/#q=WzAsNCxbMCwwLCIoWCBcXG90aW1lcyAqKSBcXGFtYWxnICgqIFxcb3RpbWVzIFkpIl0sWzEsMCwiWCBcXG90aW1lcyBZIl0sWzAsMSwiKiJdLFsxLDEsIlggXFx3ZWRnZSBZIl0sWzAsMV0sWzAsMl0sWzIsMywiIiwyLHsic3R5bGUiOnsiYm9keSI6eyJuYW1lIjoiZGFzaGVkIn19fV0sWzEsMywiIiwwLHsic3R5bGUiOnsiYm9keSI6eyJuYW1lIjoiZGFzaGVkIn19fV0sWzMsMCwiIiwxLHsic3R5bGUiOnsibmFtZSI6ImNvcm5lciJ9fV1d
+    \[\begin{tikzcd}[ampersand replacement=\&,cramped]
+        {(X \otimes *) \amalg (* \otimes Y)} \& {X \otimes Y} \\
+        {*} \& {X \wedge Y}
+        \arrow[from=1-1, to=1-2]
+        \arrow[from=1-1, to=2-1]
+        \arrow[dashed, from=1-2, to=2-2]
+        \arrow[dashed, from=2-1, to=2-2]
+        \arrow["\lrcorner"{anchor=center, pos=0.125, rotate=180}, draw=none, from=2-2, to=1-1]
+    \end{tikzcd}\]
+    formed in $\CC$.
+\end{definition}
+
+The top map of the diagram is given by the universal property of the coproduct applied to the obvious morphisms $X \otimes * \to X \otimes Y$ and $* \otimes Y \to X \otimes Y$.
+
+Let's unpack the definition for topological spaces. Recall a pushout in $\Top$ in top is given by identifying the images of the two morphisms. Thus, the smash product of two pointed spaces $(X, x_0), (Y, y_0)$ in $\Top_*$ is given by
+\[ X \wedge Y = \frac{X \times Y}{(x_0, y_0) \sim(x, y_0) \sim (x_0, y)}. \]
+
+The quotient relation is equivalently $X \wedge Y = \nicefrac{X\times Y}{X \vee Y}$.
+
+In many cases, the smash product yields a monoidal structure on pointed objects.
+
+\begin{proposition}
+    With the smash product $\wedge$ and pointed $0$-sphere $S^0_\bullet := \Delta^0_\bullet \amalg \Delta^0_\bullet$ as monoidal unit, $(\sSet_*, \wedge, S^0_\bullet)$ is a closed symmetric monoidal category.
+\end{proposition}
+
+\begin{proof}
+    In degree $n$, the smash product of simplicial sets is given by $(X_\bullet \wedge Y_\bullet)_n = (X_n \times Y_n)/(X_n \vee Y_n)$. Writing $S^0_n = \{*_n, 1_n\}$, the elements $(*_n, x)$ and $(1_n, *_n)$ lie in $S^0_n \vee X_n$ and are collapsed to the basepoint in $(S^0_\bullet \wedge X_\bullet)_n$. The assignment $x \mapsto [1_n, x]$ therefore defines a natural bijection $X_n \xto{\cong} (S^0_\bullet \wedge X_\bullet)_n$ compatible with face and degeneracy maps, giving the unitors $\lambda_{X_\bullet}$ and $\rho_{X_\bullet}$.
+
+    Because $- \times Z_n$ is a left adjoint in $\Set$, it preserves quotient sets. Consequently, for any pointed simplicial sets $X_\bullet, Y_\bullet, Z_\bullet$, both $((X_\bullet \wedge Y_\bullet) \wedge Z_\bullet)_n$ and $(X_\bullet \wedge (Y_\bullet \wedge Z_\bullet))_n$ are naturally isomorphic to the triple quotient
+    \[ \frac{X_n \times Y_n \times Z_n}{\{(x, y, z) \mid x = *_n \text{ or } y = *_n \text{ or } z = *_n\}}, \]
+    inducing the associator $\alpha_{X_\bullet, Y_\bullet, Z_\bullet}$. Similarly, swapping factors $[x, y] \mapsto [y, x]$ defines the symmetry $\tau_{X_\bullet, Y_\bullet} : X_\bullet \wedge Y_\bullet \xto{\cong} Y_\bullet \wedge X_\bullet$. Since these structural isomorphisms are induced on quotients from the Cartesian symmetric monoidal structure on $\sSet$, the pentagon, triangle, and hexagon axioms hold automatically. Finally, the right adjoint to $- \wedge X_\bullet$ is the pointed mapping space $[X_\bullet, Y_\bullet]_n = \Hom[\sSet_*]{X_\bullet \wedge (\Delta^n_\bullet)_+}{Y_\bullet}$.
+\end{proof}
+
+Analogously, for pointed topological spaces, the smash product $X \wedge Y = (X \times Y)/(X \vee Y)$ with unit $S^0 = \{*, 1\}$ satisfies $S^0 \wedge X \cong X \cong X \wedge S^0$ and $X \wedge Y \cong Y \wedge X$ via $[x, y] \mapsto [y, x]$. When working in the category of compactly generated weakly Hausdorff pointed spaces (so that products of quotient maps remain quotient maps), $(X \wedge Y) \wedge Z \cong X \wedge (Y \wedge Z)$ holds, making $(\Top_*, \wedge, S^0)$ a closed symmetric monoidal category as well.
+
+\subsubsection{Stabilizing topology}
+While both topological spaces and simplicial sets have a model structure, they fail to inherit \textbf{AI: explain fibration and cofibration sequences in model categories, and show by an example that not all fibration sequences are cofibration sequences in Top/sSet}
+
+\subsubsection{Sequential spectra}
+\textbf{AI: Develop the theory of sequential spectra on a monoidal category based on Hovey; explain they lack monoidal structure to motivate the next section}
+
+\subsection{Symmetric spectra}
+\textbf{AI : Develop the theory of symmetric spectra on a monoidal category based on Hovey and show they have a monoidal structure}
