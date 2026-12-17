@@ -202,7 +202,10 @@ Studying maps between the realizations of the standard simplices and topological
 
     The first bijection amounts to the contravariant Hom-functor sending colimits to limits.
     
-    \textbf{Develop second bijection}
+    For the second bijection, the definition of the singular set functor gives $\Hom[\Top]{\abs{\Delta^n_{\bullet}}}{T} = (S(T))_n$. Applying the bijection from \cref{prop:sset_as_colimit} to the simplicial set $S(T)$ then yields
+    \[ (S(T))_n \cong \Hom[\sSet]{\Delta^n_{\bullet}}{S(T)}, \]
+    explicitly sending a continuous map $f : \abs{\Delta^n_{\bullet}} \to T$ to the natural transformation $\Delta^n_{\bullet} \to S(T)$ whose degree-$m$ component maps $\alpha \in \Hom[\Delta]{\textbf{m}}{\textbf{n}}$ to $f \circ \alpha_* \in \Hom[\Top]{\abs{\Delta^m_{\bullet}}}{T}$. Because the bijection is natural in $\Delta^n_{\bullet}$, these bijections give an isomorphism of limits over $\Delta \downarrow X_{\bullet}$. Finally, the last isomorphism follows from \cref{prop:sset_as_colimit} together with the fact that $\Hom[\sSet]{-}{S(T)}$ sends colimits to limits.
+
 \end{proof}
 
 \begin{remark}
@@ -224,7 +227,7 @@ Many of the fundamental topological spaces may be modelled as simplicial sets, a
     The $n$-dimensional simplicial sphere is the simplicial set $S_{\bullet}^n$ which has a single non-degenerate simplex in degrees $0$ and $n$. In particular the $0$-dimensional simplicial sphere has two non-degenerate simplices in degree $0$.
 \end{example}
 
-\begin{example}[Discrete categories, continued]\label{example:discrete_cat_realisation}
+\begin{example}[Discrete categories, continued]\label{example:discrete_cat_realization}
     Recall the nerve of the category $U(X)$ for a set $X$ is given degree-wise by $k$-fold copies of the identities. In particular, every simplex in degree greater or equal to $1$ is degenerate. As a consequence, $\catreal{U(X)}$ may be obtained as the disjoint union of its $0$-simplices, meaning it is precisely the set $X$ with the discrete topology.
 \end{example}
 
@@ -255,14 +258,6 @@ As a direct use of the link between natural transformations and homotopies, we o
     
     Consequently, $\tau$ induces a homotopy between $\Id{} : \abs{N_{\bullet}(\CC)} \to \abs{N_{\bullet}(\CC)}$ and the constant map $* : \abs{N_{\bullet}(\CC)} \to \abs{N_{\bullet}(\CC)}$, which means that the space $\abs{N_{\bullet}(\CC)}$ is contractible.
 \end{proof}
-
-\subsubsection{Bringing topological tools to simplices}
-As was described in examples, simplicial sets are a good combinatorial tool to describe many topological spaces. It is no surprise they therefore inherit many of the constructions from topological spaces.
-
-\begin{definition}
-    Let $(X_\bullet, x_0), (Y_\bullet, y_0)$ be pointed simplicial sets. The \emph{smash product} of $X_\bullet$ and $Y_\bullet$ is the simplicial set defined degree-wise as
-    \[ (X_\bullet \wedge Y_\bullet)_n = \frac{X_n \times Y_n}{} \]
-\end{definition}
 
 \subsubsection{Simplicial objects over simplicial sets}
 Since simplicial sets form a category, we may naturally consider functors from $\op{\Delta}$ to $\sSet$ as a special kind of simplicial objects.
@@ -417,7 +412,7 @@ Simplicial sets can also be equipped with a model structure as follows.
 \begin{definition}
     A \emph{weak equivalence} in $\sSet$ is a map of simplicial sets $f_\bullet : X_\bullet \to Y_\bullet$ such that the induced maps
     \[ f_* : \pi_n(\abs{X_\bullet}, x) \to \pi_n(\abs{Y_\bullet}, f(x)) \]
-    on the homotopy groups of their geometric realisations are isomorphisms for all $x \in \abs{X_\bullet}$ and $n \geq 0$.
+    on the homotopy groups of their geometric realizations are isomorphisms for all $x \in \abs{X_\bullet}$ and $n \geq 0$.
 
     A \emph{cofibration} of simplicial sets is a monomorphism in $\sSet$, i.e. a natural transformation $f_\bullet : X_\bullet \to Y_\bullet$ such that $f_n : X_n \to Y_n$ is injective for all $n \geq 0$.
 
@@ -459,6 +454,28 @@ Just as pointed objects arise naturally in any category with a terminal object, 
 \end{proof}
 
 In particular, both the category of pointed topological spaces $\Top_*$ and the category of pointed simplicial sets $\sSet_*$ inherit model structures from $\Top$ and $\sSet$. Note that an object $(C, c_0) \in \Ob{\CC_*}$ is cofibrant if and only if $c_0 : 1 \to C$ is a cofibration in $\CC$; consequently, every pointed simplicial set is cofibrant in $\sSet_*$, whereas a pointed topological space $(X, x_0)$ is cofibrant in $\Top_*$ if and only if $\{x_0\} \hookrightarrow X$ is a cofibration (for example, when $X$ is a CW-complex with $0$-cell $x_0$).
+
+To compare different model categories it makes sense that functors should respect the model structure.
+
+\begin{definition}
+    Let $\CC$ and $\DD$ be model categories, and let $F : \CC \rightleftarrows \DD : G$ be an adjoint pair of functors, with $F$ left adjoint to $G$. We say that $(F, G)$ is a \emph{Quillen adjunction} if $F$ preserves cofibrations and trivial cofibrations, or equivalently (by the lifting axioms), if $G$ preserves fibrations and trivial fibrations. In this case, $F$ is called a \emph{left Quillen functor} and $G$ is called a \emph{right Quillen functor}.
+\end{definition}
+
+\begin{example}
+    The geometric realization and singular set adjunction $\abs{-} : \sSet \rightleftarrows \Top : S(-)$ is a Quillen equivalence, as is its pointed counterpart $\abs{-} : \sSet_* \rightleftarrows \Top_* : S(-)$. For any model category $\CC$ with terminal object $1$, the adjunction $(-)_{+} : \CC \rightleftarrows \CC_* : U$ adding a disjoint basepoint $C \mapsto C \amalg 1$ is a Quillen adjunction. Moreover, as we will see later, a left Quillen endofunctor $T : \CC \to \CC$ provides the abstract analog of the suspension functor needed to stabilize $\CC$.
+\end{example}
+
+\begin{example}[The suspension-loop space adjunction]
+    For both $\CC = \sSet_*$ and $\CC = \Top_*$, there is a Quillen adjunction $\Sigma = - \wedge S^1 : \CC \rightleftarrows \CC : \Omega$. In the case of $\Top_*$, the functor $\Omega$ is the loop-space functor sending $(X,x_0)$ to the space of pointed continuous maps $S^1 \to X$. In $\sSet_*$, $\Omega(X_\bullet)$ is given degree-wise by
+    \[ \Omega(X_\bullet)_n = \Hom[\sSet_*]{S^1_\bullet \wedge \Delta^n_+}{X},\]
+    where $\Delta^n_+ = \Delta^n_\bullet \sqcup \{*\}$ is the standard $n$-simplex with a disjoint basepoint.
+\end{example}
+
+In their nature, model categories are a framework which encapsulates homotopy theory. In that sense, we may want to consider everything "up to homotopy" formally, motivating the following definition.
+
+\begin{definition}
+    Let $\CC$ be a model category. The \emph{homotopy category} $\Ho(\CC)$ is the category $\CC[w.\CC^{-1}]$ given by formally "inverting" weak equivalences. Concretely, it is obtained as the quotient of the category whose objects are $\Ob{\CC}$ and whose morphisms are chains of composable morphisms $(f_1, \ldots, f_n)$ where each $f_i$ is either a morphism of $\CC$ or the formal inverse of a weak equivalence, and the quotient relation identifies $\Id{A} = (\Id{A})$, $(f \circ g) = (g, f)$, $\Id{\dom{\omega}} = (\omega, \omega^{-1})$ and $\Id{\cod{\omega}} = (\omega^{-1}, \omega)$.
+\end{definition}
 
 \subsubsection{Monoidal categories}
 To build spectra over topological spaces, simplicial sets, or more general model categories, we need an abstract framework capturing tensor-like products and their coherence properties.
@@ -577,12 +594,248 @@ In many cases, the smash product yields a monoidal structure on pointed objects.
     inducing the associator $\alpha_{X_\bullet, Y_\bullet, Z_\bullet}$. Similarly, swapping factors $[x, y] \mapsto [y, x]$ defines the symmetry $\tau_{X_\bullet, Y_\bullet} : X_\bullet \wedge Y_\bullet \xto{\cong} Y_\bullet \wedge X_\bullet$. Since these structural isomorphisms are induced on quotients from the Cartesian symmetric monoidal structure on $\sSet$, the pentagon, triangle, and hexagon axioms hold automatically. Finally, the right adjoint to $- \wedge X_\bullet$ is the pointed mapping space $[X_\bullet, Y_\bullet]_n = \Hom[\sSet_*]{X_\bullet \wedge (\Delta^n_\bullet)_+}{Y_\bullet}$.
 \end{proof}
 
-Analogously, for pointed topological spaces, the smash product $X \wedge Y = (X \times Y)/(X \vee Y)$ with unit $S^0 = \{*, 1\}$ satisfies $S^0 \wedge X \cong X \cong X \wedge S^0$ and $X \wedge Y \cong Y \wedge X$ via $[x, y] \mapsto [y, x]$. When working in the category of compactly generated weakly Hausdorff pointed spaces (so that products of quotient maps remain quotient maps), $(X \wedge Y) \wedge Z \cong X \wedge (Y \wedge Z)$ holds, making $(\Top_*, \wedge, S^0)$ a closed symmetric monoidal category as well.
+Analogously, for pointed topological spaces, the smash product $X \wedge Y = (X \times Y)/(X \vee Y)$ with unit $S^0 = \{*, 1\}$ satisfies $S^0 \wedge X \cong X \cong X \wedge S^0$ and $X \wedge Y \cong Y \wedge X$ via $[x, y] \mapsto [y, x]$. When working in the category of compactly generated weakly Hausdorff pointed spaces (so that products of quotient maps remain quotient maps), $(X \wedge Y) \wedge Z$ is homeomorphic to $X \wedge (Y \wedge Z)$, making $(\Top_*, \wedge, S^0)$ a closed symmetric monoidal category as well.
+
+For an object $K$ in a symmetric monoidal category, one may wonder whether there is a "multiplication" morphism $\cdot: K \otimes K \to K$ that furthermore behaves like the operation of a monoid. That multiplication furthermore motivates that $K$ may act on other objects of the monoidal category.
+
+\begin{definition}
+    Let $(\CC, \otimes, I)$ be a monoidal category. A \emph{monoid} in $\CC$ is an object $K$ equipped with a multiplication morphism
+    \[ \cdot : K \otimes K \to K\]
+    and a unit element
+    \[ e : I \to K \]
+    such that the following diagrams are commutative.
+    % https://q.uiver.app/#q=WzAsNSxbMCwwLCIoSyBcXG90aW1lcyBLKSBcXG90aW1lcyBLIl0sWzEsMCwiSyBcXG90aW1lcyAoSyBcXG90aW1lcyBLKSJdLFswLDEsIksgXFxvdGltZXMgSyJdLFsyLDAsIksgXFxvdGltZXMgSyJdLFsyLDEsIksiXSxbMCwxLCJcXGFscGhhX3tLLEssS30iXSxbMCwyLCJcXGNkb3QgXFxvdGltZXMgXFxJZHtLfSIsMl0sWzEsMywiXFxJZHtLfSBcXG90aW1lcyBcXGNkb3QiXSxbMyw0LCJcXGNkb3QiXSxbMiw0LCJcXGNkb3QiXV0=
+    \[\begin{tikzcd}
+        {(K \otimes K) \otimes K} & {K \otimes (K \otimes K)} & {K \otimes K} \\
+        {K \otimes K} && K
+        \arrow["{\alpha_{K,K,K}}", from=1-1, to=1-2]
+        \arrow["{\cdot \otimes \Id{K}}"', from=1-1, to=2-1]
+        \arrow["{\Id{K} \otimes \cdot}", from=1-2, to=1-3]
+        \arrow["\cdot", from=1-3, to=2-3]
+        \arrow["\cdot", from=2-1, to=2-3]
+    \end{tikzcd}\]
+    % https://q.uiver.app/#q=WzAsNCxbMCwwLCJJIFxcb3RpbWVzIEsgIl0sWzEsMCwiSyBcXG90aW1lcyBLIl0sWzEsMSwiSyJdLFsyLDAsIksgXFxvdGltZXMgSSJdLFswLDEsIlxcZXRhIFxcb3RpbWVzIFxcSWR7S30iXSxbMCwyLCJcXGxhbWJkYV9LIiwyXSxbMywyLCJcXHJob19LIl0sWzEsMiwiXFxjZG90IiwxXSxbMywxLCJcXElke0t9IFxcb3RpbWVzIFxcZXRhIiwyXV0=
+    \[\begin{tikzcd}
+        {I \otimes K } & {K \otimes K} & {K \otimes I} \\
+        & K
+        \arrow["{\eta \otimes \Id{K}}", from=1-1, to=1-2]
+        \arrow["{\lambda_K}"', from=1-1, to=2-2]
+        \arrow["\cdot"{description}, from=1-2, to=2-2]
+        \arrow["{\Id{K} \otimes \eta}"', from=1-3, to=1-2]
+        \arrow["{\rho_K}", from=1-3, to=2-2]
+    \end{tikzcd}\]
+    
+    A (left) \emph{module} over $K$ is an object $M$ equipped with a morphism $m : K \otimes M \to M$ such that the following diagrams commute.
+    % https://q.uiver.app/#q=WzAsNSxbMCwwLCIoSyBcXG90aW1lcyBLKSBcXG90aW1lcyBNIl0sWzEsMCwiSyBcXG90aW1lcyAoSyBcXG90aW1lcyBNKSJdLFswLDEsIksgXFxvdGltZXMgTSJdLFsyLDAsIksgXFxvdGltZXMgTSJdLFsyLDEsIk0iXSxbMCwxLCJcXGFscGhhX3tLLCBLLCBNfSIsMl0sWzAsMiwiXFxtdSBcXG90aW1lcyBcXElke019Il0sWzEsMywiXFxJZHtLfSBcXG90aW1lcyBtIiwyXSxbMyw0LCJtIiwyXSxbMiw0LCJtIl1d
+    \[\begin{tikzcd}
+        {(K \otimes K) \otimes M} & {K \otimes (K \otimes M)} & {K \otimes M} \\
+        {K \otimes M} && M
+        \arrow["{\alpha_{K, K, M}}"', from=1-1, to=1-2]
+        \arrow["{\mu \otimes \Id{M}}", from=1-1, to=2-1]
+        \arrow["{\Id{K} \otimes m}"', from=1-2, to=1-3]
+        \arrow["m"', from=1-3, to=2-3]
+        \arrow["m", from=2-1, to=2-3]
+    \end{tikzcd}\]
+    % https://q.uiver.app/#q=WzAsMyxbMCwwLCJJIFxcb3RpbWVzIE0iXSxbMiwwLCJLIFxcb3RpbWVzIE0iXSxbMSwxLCJNIl0sWzAsMSwiZSBcXG90aW1lcyBcXElke019IiwxXSxbMCwyLCJcXGxhbWJkYV97TX0iLDFdLFsxLDIsIm0iLDFdXQ==
+    \[\begin{tikzcd}
+        {I \otimes M} && {K \otimes M} \\
+        & M
+        \arrow["{e \otimes \Id{M}}"{description}, from=1-1, to=1-3]
+        \arrow["{\lambda_{M}}"{description}, from=1-1, to=2-2]
+        \arrow["m"{description}, from=1-3, to=2-2]
+    \end{tikzcd}\]
+\end{definition}
+
+The terminology is better understood by noticing that rings are naturally monoids in the category of abelian groups (given the cartesian monoidal structure), and modules arise naturally as modules over such a monoid.
+
+\begin{remark}
+    In further sections, we will consider monoidal model categories (and functors between such categories). A proper definition of such a category requires some coherence between the monoidal and the model structures, the details of which can be found e.g. in \cite[\S~4]{Hovey1999}. We only state as a fact that these conditions are satisfied for both pointed and unpointed simplicial sets and compactly generated Hausdorff topological spaces.
+\end{remark}
 
 \subsubsection{Stabilizing topology}
-While both topological spaces and simplicial sets have a model structure, they fail to inherit
+While both topological spaces and simplicial sets have a model structure, they fail to inherit the algebraic behavior of chain complexes: in homological algebra, short exact sequences produce long exact sequences in both homology and cohomology without distinguishing between fibrations and cofibrations. In pointed model categories, these two notions are captured by fibration and cofibration sequences.
+
+Let $\CC$ be a pointed model category with zero object $*$.
+\begin{itemize}
+    \item Given a morphism $f : A \to B$ in $\CC$, factor $f$ as a cofibration $i : A \hookrightarrow B'$ followed by a trivial fibration $B' \xto{\sim} B$. The \emph{homotopy cofiber} $C_f$ of $f$ is the pushout
+    \[\begin{tikzcd}
+        A & {B'} \\
+        {*} & {C_f.}
+        \arrow["i", hook, from=1-1, to=1-2]
+        \arrow[from=1-1, to=2-1]
+        \arrow["q", from=1-2, to=2-2]
+        \arrow[from=2-1, to=2-2]
+    \end{tikzcd}\]
+    In particular, applying this construction to the zero morphism $A \to *$ (factoring $A \hookrightarrow CA \xto{\sim} *$ through a contractible cone $CA$) defines the \emph{suspension} $\Sigma A := * \amalg_A CA$. Passing to the homotopy category $\Ho(\CC)$, the resulting sequence
+    \[ A \xto{f} B \xto{q} C_f \xto{\delta} \Sigma A \]
+    is called a \emph{cofibration sequence}. When $f : A \hookrightarrow B$ is already a cofibration between cofibrant objects (as in $\sSet_*$, or for CW-inclusions in $\Top_*$), the ordinary quotient $B / A := * \amalg_A B$ models the homotopy cofiber $C_f$.
+
+    \item Dually, given a morphism $f : E \to B$ in $\CC$, factor $f$ as a trivial cofibration $E \xto{\sim} E'$ followed by a fibration $p' : E' \twoheadrightarrow B$. The \emph{homotopy fiber} $F_f$ of $f$ is the pullback
+    \[\begin{tikzcd}
+        {F_f} & {E'} \\
+        {*} & B.
+        \arrow["j", from=1-1, to=1-2]
+        \arrow[from=1-1, to=2-1]
+        \arrow["{p'}", two heads, from=1-2, to=2-2]
+        \arrow[from=2-1, to=2-2]
+    \end{tikzcd}\]
+    Applying this to $* \to B$ (factoring $* \xto{\sim} PB \twoheadrightarrow B$ through a contractible path object $PB$) defines the \emph{loop object} $\Omega B := * \times_B PB$. The sequence
+    \[ \Omega B \xto{\partial} F_f \xto{j} E \xto{f} B \]
+    in $\Ho(\CC)$ is called a \emph{fibration sequence}. When $f : E \twoheadrightarrow B$ is already a fibration, its strict fiber $* \times_B E$ models $F_f$.
+\end{itemize}
+
+On the homotopy category $\Ho(\CC)$, suspension and loop form an adjunction $\Sigma : \Ho(\CC) \rightleftarrows \Ho(\CC) : \Omega$. A pointed model category is called \emph{stable} when $\Sigma$ and $\Omega$ are mutually inverse equivalences on $\Ho(\CC)$; in this case, fibration sequences and cofibration sequences in $\Ho(\CC)$ coincide up to sign. In both $\Top_*$ and $\sSet_*$, however, this fails drastically.
+
+\begin{example}[A fibration sequence that is not a cofibration sequence]
+    Consider the universal covering map $p : \mathbb{R} \to S^1$, $p(t) = e^{2\pi i t}$, in $\Top_*$ (with basepoints $0 \in \mathbb{R}$ and $1 \in S^1$). Because $p$ is a covering map, it is a Serre fibration with fiber $p^{-1}(1) = \mathbb{Z}$, so
+    \[ \mathbb{Z} \hookrightarrow \mathbb{R} \xto{p} S^1 \]
+    is a fibration sequence in $\Top_*$. However, it is not a cofibration sequence: if it were, $S^1$ would be weakly equivalent to the homotopy cofiber $C_i$ of the inclusion $i : \mathbb{Z} \hookrightarrow \mathbb{R}$. Since $\mathbb{R}$ is contractible, $C_i$ is weakly equivalent to the suspension $\Sigma \mathbb{Z} \simeq \bigvee_{n \in \mathbb{Z} \setminus \{0\}} S^1$, an infinite wedge of circles whose fundamental group is a free group of countably infinite rank, whereas $\pi_1(S^1, 1) \cong \mathbb{Z}$.
+
+    Applying the singular set functor $S : \Top_* \to \sSet_*$ yields a fibration sequence
+    \[ S(\mathbb{Z}) \hookrightarrow S(\mathbb{R}) \xto{S(p)} S(S^1) \]
+    in $\sSet_*$ that fails to be a cofibration sequence for the exact same reason.
+\end{example}
+
+To repair this asymmetry and invert the suspension functor up to homotopy, we stabilize the category by passing to spectra.
 
 \subsubsection{Sequential spectra}
 
+Following \cite[\S~1 to 3]{Hovey2001Nov}, we formalize the stabilization of a model category $\CC$ with respect to a left Quillen endofunctor $T : \CC \to \CC$ (such as $T = - \wedge S^1$ in $\Top_*$ or $T = - \wedge S^1_\bullet$ in $\sSet_*$) by passing to sequential spectra. Throughout this subsection, let $\CC$ be a model category and let $T : \CC \to \CC$ be a left Quillen functor with right adjoint $U : \CC \to \CC$.
 
-\subsection{Symmetric spectra}
+\begin{definition}
+    A \emph{sequential spectrum} (or simply \emph{spectrum}) $X$ in $(\CC, T)$ consists of a sequence of objects $(X^n)_{n \geq 0}$ in $\CC$ together with \emph{structure maps}
+    \[ \sigma_n : T(X^n) \to X^{n+1} \]
+    for all $n \geq 0$. A \emph{morphism of spectra} $f : X \to Y$ is a sequence of morphisms $f^n : X^n \to Y^n$ in $\CC$ ($n \geq 0$) such that the diagram
+    \[\begin{tikzcd}[ampersand replacement=\&,cramped]
+        {T(X^n)} \& {T(Y^n)} \\
+        {X^{n+1}} \& {Y^{n+1}}
+        \arrow["{T(f^n)}", from=1-1, to=1-2]
+        \arrow["{\sigma_n}"', from=1-1, to=2-1]
+        \arrow["{\sigma_n}", from=1-2, to=2-2]
+        \arrow["{f^{n+1}}"', from=2-1, to=2-2]
+    \end{tikzcd}\]
+    commutes for all $n \geq 0$. We denote the resulting category of sequential spectra by $\Sp^{\mathbb{N}}(\CC, T)$, or simply $\Sp^{\mathbb{N}}(\CC)$ when $T$ is understood.
+\end{definition}
+
+By adjunction, the structure maps $\sigma_n : T(X^n) \to X^{n+1}$ correspond to morphisms $\tilde{\sigma}^n : X^n \to U(X^{n+1})$. In the settings $\CC = \sSet_*$ or $\CC = \Top_*$ with $T = \Sigma = - \wedge S^1$ and $U = \Omega$, a spectrum is thus a sequence of pointed spaces $(X^n)_{n \geq 0}$ equipped with maps $\Sigma X^n \to X^{n+1}$, or adjointly $X^n \to \Omega X^{n+1}$.
+
+\begin{example}[The simplicial sphere spectrum]
+    The \emph{simplicial sphere spectrum} is the spectrum over the model category of simplicial sets $\SS$ given degree-wise by 
+    \[ \SS^n = S^n_\bullet. \]
+    The structure maps are then given by the isomorphisms
+    \[ S^n_\bullet \wedge S^1_\bullet \cong S^{n+1}_\bullet. \]
+\end{example}
+
+For each $n \geq 0$, the \emph{evaluation functor} $\mathrm{Ev}_n : \Sp^{\mathbb{N}}(\CC, T) \to \CC$ sending $X \mapsto X_n$ admits a left adjoint $F_n : \CC \to \Sp^{\mathbb{N}}(\CC, T)$ defined on $A \in \Ob{\CC}$ by
+\[ (F_n A)^m = \begin{cases} 0 & \text{if } m < n, \\ T^{m-n}(A) & \text{if } m \geq n, \end{cases} \]
+where $0$ is the initial object of $\CC$, $T^0(A) = A$, and $T^k$ denotes the $k$-fold composite of $T$, with structure maps given by the unique morphisms out of $0$ for $m < n$ and $\Id{T^{m+1-n}(A)}$ for $m \geq n$. In particular, $F_0 A = (A, T(A), T^2(A), \ldots)$ is the \emph{suspension spectrum} of $A$.
+
+To equip $\Sp^{\mathbb{N}}(\CC, T)$ with a homotopy theory, one first defines a degree-wise model structure.
+
+\begin{definition}
+    A morphism $f : X \to Y$ in $\Sp^{\mathbb{N}}(\CC, T)$ is called a \emph{level equivalence} (respectively, \emph{level fibration}, \emph{level trivial fibration}) if $f_n : X^n \to Y^n$ is a weak equivalence (respectively, fibration, trivial fibration) in $\CC$ for every $n \geq 0$. It is called a \emph{projective cofibration} if it has the left lifting property with respect to all level trivial fibrations.
+\end{definition}
+
+\begin{fact}[Theorem~1.14 in \cite{Hovey2001Nov}]
+    The level equivalences, projective cofibrations, and level fibrations equip $\Sp^{\mathbb{N}}(\CC, T)$ with a model structure, called the \emph{projective level model structure}, for which each adjunction $F_n : \CC \rightleftarrows \Sp^{\mathbb{N}}(\CC, T) : \mathrm{Ev}_n$ ($n \geq 0$) is a Quillen adjunction.
+\end{fact}
+
+\begin{remark}
+    This fact requires the model structure to be cofibrantly generated. We will not delve into the details as they are highly technical, but this is in particular the case for both $\sSet$ and $\Top$.
+\end{remark}
+
+While this level-wise model structure is straightforward, it is not yet stable: for any $A \in \Ob{\CC}$ and $n \geq 0$, the canonical map $\zeta_n^A : F_{n+1}(T(A)) \to F_n A$ adjoint to $\Id{T(A)} : T(A) \to (F_n A)_{n+1}$ shifts suspension degrees by one and should become a weak equivalence upon stabilizing. Under mild technical hypotheses on $\CC$ (satisfied in particular by $\Top$, $\Top_*$, $\sSet$, and $\sSet_*$), localizing the projective level model structure at these stabilization maps yields the desired stable model structure.
+
+\begin{fact}[\S~3 in and  \cite{Hovey2001Nov} ]
+    Under mild hypotheses on $\CC$ (satisfied by $\Top_*$ and $\sSet_*$), $\Sp^{\mathbb{N}}(\CC, T)$ admits a \emph{stable model structure} with the same cofibrations as the projective level model structure, whose weak equivalences, called \emph{stable equivalences}, strictly contain all level equivalences, and which satisfies the following properties:
+    \begin{enumerate}
+        \item A spectrum $X \in \Ob{\Sp^{\mathbb{N}}(\CC, T)}$ is stably fibrant if and only if it is level fibrant and the adjoint structure maps $\tilde{\sigma}_n : X^n \to U(X^{n+1})$ are weak equivalences in $\CC$ for all $n \geq 0$; such spectra are called \emph{$U$-spectra}.
+        \item Between $U$-spectra, a morphism is a stable equivalence if and only if it is a level equivalence.
+        \item Prolonging $T$ and $U$ degree-wise defines a Quillen equivalence on $\Sp^{\mathbb{N}}(\CC, T)$ with the stable model structure. In particular, when $\CC$ is pointed and $T = \Sigma$ (such as $-\wedge S^1$ in $\Top_*$ or $-\wedge S^1_\bullet$ in $\sSet_*$), $\Sp^{\mathbb{N}}(\CC, T)$ is a stable model category: $\Sigma$ and $\Omega$ induce mutually inverse equivalences on $\Ho(\Sp^{\mathbb{N}}(\CC, T))$, so fiber and cofiber sequences of spectra coincide and induce long exact sequences on homotopy groups $\pi_k(X) := {\colim}_n \pi_{k+n}(X^n)$ ($k \in \mathbb{Z}$), with $\pi_k(X) \cong \pi_k(X^0)$ for $k \geq 0$ whenever $X$ is an $\Omega$-spectrum.
+    \end{enumerate}
+\end{fact}
+
+The homotopy groups in the last point are to be understood as the usual homotopy groups for pointed topological spaces, and, for pointed simplicial sets, as the homotopy groups of their geometric realization.
+
+The details of the mild hypotheses and of the exact model structure are found in \cite[\S~3]{Hovey2001Nov}. For the purpose of this thesis, we will not develop further, as we will only care about simplicial sets and topological spaces. Let us explicitly describe the stable model structure for simplicial sets.
+
+\begin{remark}
+    In the case of $\sSet$, there is an \emph{$\Omega$-spectrification} functor $Q : \Sp^\NN(\sSet) \to \Sp^\NN(\sSet)$ defined on sequential spectra as
+    \[ (QX)^n_\bullet = {\colim}_k S\left(\Omega^k\abs{X^n_\bullet}\right). \]
+    It can be shown that the resulting spectrum is indeed an $\Omega$-spectrum, i.e. the maps $X^n_\bullet \to \Omega X^{n+1}_\bullet$ are weak equivalences.
+\end{remark}
+
+\begin{fact}[Theorem~2.3 in \cite{Bousfield2006Aug}]
+    The stable model structure on sequential spectra over simplicial sets consists of the following classes.
+    \begin{itemize}
+        \item \emph{Stable weak equivalences}: morphisms of spectra $f^\bullet : X_\bullet^\bullet \to Y_\bullet^\bullet$ inducing isomorphisms on stable homotopy groups
+            \[ f^\bullet_* : \pi_*(X_\bullet^\bullet) \to \pi_*(Y_\bullet^\bullet).\]
+        \item \emph{Stable cofibrations}: a morphism $f^\bullet : X_\bullet^\bullet \to Y_\bullet^\bullet$ is a stable cofibration if the induced maps
+        \[ X^0_\bullet \to Y^0_\bullet \quad \text{and} \quad X^{n+1}_\bullet \coprod_{\SS^1_\bullet \wedge X^n_\bullet} (\SS^1_\bullet \wedge Y^n_\bullet) \to Y^{n+1} \]
+        are cofibrations in $\sSet_*$ for all $n \geq 0$.
+        \item \emph{Stable fibrations}: a morphism $f^\bullet : X_\bullet^\bullet \to Y_\bullet^\bullet$ is a stable fibration if it is degree-wise a fibration of simplicial sets, and the squares
+        % https://q.uiver.app/#q=WzAsNCxbMCwwLCJYXm5fXFxidWxsZXQiXSxbMSwwLCIoUVgpXm5fXFxidWxsZXQiXSxbMCwxLCJZXm5fXFxidWxsZXQiXSxbMSwxLCIoUVkpXm5fXFxidWxsZXQiXSxbMCwxXSxbMCwyLCJmXm4iLDJdLFsyLDNdLFsxLDMsIlFmXm4iXV0=
+        \[\begin{tikzcd}
+            {X^n_\bullet} & {(QX)^n_\bullet} \\
+            {Y^n_\bullet} & {(QY)^n_\bullet}
+            \arrow[from=1-1, to=1-2]
+            \arrow["{f^n}"', from=1-1, to=2-1]
+            \arrow["{Qf^n}", from=1-2, to=2-2]
+            \arrow[from=2-1, to=2-2]
+        \end{tikzcd}\]
+        are homotopy pullback squares (i.e., a pullback square where the commutativity and uniqueness conditions are up to homotopy).
+    \end{itemize}
+\end{fact}
+
+Despite successfully inverting suspension, sequential spectra lack a symmetric monoidal smash product compatible with the model structure. Indeed, building a product $X \wedge Y$ out of level-wise products $X_p \otimes Y_q$ ($p + q = n$) requires commuting multiple suspension coordinates $K^{\otimes r}$ past $Y_q$ and past each other; because the symmetry isomorphism $\tau_{K, K} : K \otimes K \xto{\cong} K \otimes K$ is generally not the identity (for instance, swapping the two factors in $S^1 \wedge S^1 \cong S^2$ has degree $-1$), these identifications fail to be strictly associative and symmetric without tracking permutations of the tensor factors. Equipping each level $X_n$ with an action of the symmetric group $\Sigma_n$ resolves this obstruction.
+
+\subsubsection{Symmetric spectra}
+
+To obtain a well-behaved symmetric monoidal smash product on spectra, we incorporate symmetric group actions at each level, following \cite{Hovey2001Nov}. Throughout this subsection, let $(\CC, \otimes, S)$ be a closed symmetric monoidal category with all small limits and colimits, and fix an object $K \in \Ob{\CC}$. The choice of the letter $S$ to denote the monoidal unit is to refer to the $1$-sphere being the monoidal unit in both $\Top_*$ and $\sSet_*$.
+
+Let $\Sigma = \coprod_{n \geq 0} \Sigma_n$ denote the groupoid whose objects are the finite sets $\mathbf{n}_+ = \{1, \dots, n\}$ for $n \geq 0$ ($\mathbf{0}_+ = \varnothing$) and whose morphisms are bijections, where $\Sigma_n = \mathrm{Aut}(\mathbf{n}_+)$ is the symmetric group on $n$ elements.
+
+\begin{definition}
+    A \emph{symmetric sequence} in $\CC$ is a functor $X : \Sigma \to \CC$, i.e., a sequence $(X_n)_{n \geq 0}$ of objects in $\CC$ in which each $X_n$ carries a left $\Sigma_n$-action. Morphisms in the resulting category $\CC^{\Sigma}$ are natural transformations, i.e., sequences of $\Sigma_n$-equivariant morphisms $f_n : X_n \to Y_n$.
+\end{definition}
+
+For any subgroup $H \subseteq \Sigma_n$ and object $A \in \Ob{\CC}$ with a left $H$-action, let $\Sigma_n \times_H A$ denote the induced left $\Sigma_n$-object obtained as the quotient of $\coprod_{\sigma \in \Sigma_n} A$ identifying $(\sigma h, a)$ with $(\sigma, h \cdot a)$ (underlying which is a coproduct of $[\Sigma_n : H]$ copies of $A$). With this notation, $\CC^{\Sigma}$ becomes a closed symmetric monoidal category under the tensor product
+\[ (X \otimes Y)^n = \coprod_{p+q=n} \Sigma_n \times_{\Sigma_p \times \Sigma_q} (X^p \otimes Y^q), \]
+where $\Sigma_p \times \Sigma_q \hookrightarrow \Sigma_{p+q}$ acts by block concatenation and the monoidal unit is $\mathbf{S} = (S, 0, 0, \dots)$ concentrated in degree $0$.
+
+Consider the symmetric sequence $\mathrm{Sym}(K) \in \Ob{\CC^{\Sigma}}$ given in degree $n \geq 0$ by $\mathrm{Sym}(K)^n = K^{\otimes n}$ ($K^{\otimes 0} = S$), where $\Sigma_n$ acts by permuting the tensor factors via the symmetry of $\CC$. The canonical isomorphisms $K^{\otimes p} \otimes K^{\otimes q} \xto{\cong} K^{\otimes(p+q)}$ and the unit $\mathbf{S} \to \mathrm{Sym}(K)$ equip $\mathrm{Sym}(K)$ with the structure of a commutative monoid in $\CC^{\Sigma}$.
+
+\begin{definition}
+    The category $\Sp^{\Sigma}(\CC, K)$ of \emph{symmetric spectra} in $(\CC, K)$ is the category of modules over the commutative monoid $\mathrm{Sym}(K)$ in $\CC^{\Sigma}$.
+\end{definition}
+
+Unpacking this definition explicitly, a symmetric spectrum $X$ consists of a sequence of objects $(X_n)_{n \geq 0}$ in $\CC$, each equipped with a left $\Sigma_n$-action, together with \emph{structure maps}
+\[ \sigma_n : X_n \otimes K \to X_{n+1} \]
+for all $n \geq 0$, such that for all $n, m \geq 0$ the iterated structure map $\sigma^m : X_n \otimes K^{\otimes m} \to X_{n+m}$ is $\Sigma_n \times \Sigma_m$-equivariant. A morphism $f : X \to Y$ in $\Sp^{\Sigma}(\CC, K)$ is a sequence of $\Sigma_n$-equivariant morphisms $f_n : X_n \to Y_n$ commuting with the structure maps.
+
+\begin{remark}
+    This definition holds even more generally by having an action of a symmetric monoidal model category on a model category. The definition above is obtained by having the category and the one being acted upon be the same category.
+\end{remark}
+
+Because $\mathrm{Sym}(K)$ is a commutative monoid in a closed symmetric monoidal category, its category of modules inherits a closed symmetric monoidal structure via the relative tensor product:
+
+\begin{proposition}
+    The category $\Sp^{\Sigma}(\CC, K)$ is a closed symmetric monoidal category under the \emph{smash product} $X \wedge Y := X \otimes_{\mathrm{Sym}(K)} Y$, defined as the coequalizer in $\CC^{\Sigma}$
+    \[\begin{tikzcd}[ampersand replacement=\&,cramped]
+        {X \otimes \mathrm{Sym}(K) \otimes Y} \& {X \otimes Y} \& {X \wedge Y,}
+        \arrow["{\rho_X \otimes \Id{Y}}", shift left=1.2, from=1-1, to=1-2]
+        \arrow["{\Id{X} \otimes \lambda_Y}"', shift right=1.2, from=1-1, to=1-2]
+        \arrow[from=1-2, to=1-3]
+    \end{tikzcd}\]
+    where $\rho_X$ and $\lambda_Y$ denote the right and left $\mathrm{Sym}(K)$-actions. Its monoidal unit is $\mathbb{S} := \mathrm{Sym}(K)$, called the \emph{symmetric sphere spectrum}.
+\end{proposition}
+
+As for sequential spectra, each evaluation functor $\mathrm{Ev}_n : \Sp^{\Sigma}(\CC, K) \to \CC$ admits a left adjoint $F_n : \CC \to \Sp^{\Sigma}(\CC, K)$ given by $(F_n A)_m = 0$ for $m < n$ and $(F_n A)_m = \Sigma_m \times_{\Sigma_{m-n}} (A \otimes K^{\otimes(m-n)})$ for $m \geq n$. In particular, $F_0 S \cong \mathbb{S}$, and these free functors satisfy $F_n A \wedge F_m B \cong F_{n+m}(A \otimes B)$.
+
+Finally, when $\CC$ is a model category whose model structure is compatible with $\otimes$ (as holds for $(\Top_*, \wedge, S^0)$ and $(\sSet_*, \wedge, S^0_\bullet)$), this monoidal structure interacts seamlessly with homotopy theory.
+
+\begin{fact}[Section~7 of \cite{Hovey2001Nov}]
+    Let $\CC$ be a left proper cellular monoidal model category (such as $\Top_*$ or $\sSet_*$) and let $K \in \Ob{\CC}$ be cofibrant.
+    
+    Defining weak equivalences and fibrations level-wise equips $\Sp^{\Sigma}(\CC, K)$ with a \emph{projective level model structure}, whose left Bousfield localization at the stabilization maps $\zeta_n^Q : F_{n+1}(Q \otimes K) \to F_n Q$ yields the \emph{stable model structure}. With this model structure, $\Sp^{\Sigma}(\CC, K)$ is a closed symmetric monoidal model category, and when $\CC$ is pointed and $K$ models $S^1$, it is a stable model category.
+\end{fact}
