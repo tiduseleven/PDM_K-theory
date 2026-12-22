@@ -1,6 +1,6 @@
 % chktex-file 18
 \section[Classical K-theory]{Classical $K$-theory}
-Before expanding the tools from algebraic $K$-theory to the world of graphs, it is worth building up the classical theory to get a good idea of which ideas to use.
+Before expanding the tools from algebraic $K$-theory to the world of categories with covering families, it is worth building up the classical theory to get a good idea of what $K$-theory really captures.
 
 \subsection[The K-theory of a ring]{The $K$-theory of a ring}
 \subsubsection[The lower K-groups]{The lower $K$-groups}
@@ -51,7 +51,8 @@ The main idea of the construction is to express $K$-theory as homotopy groups of
 \end{definition}
 
 Recall that a map of topological spaces $f : X \to Y$ is called \emph{acyclic} if and only if its homotopy fibre $E_f = X \times_Y PY$ is acyclic, i.e.,~is contractible. Here, $PY$ denotes the space of paths $\lambda: I \to Y$. Equivalently, if both $X$ and $Y$ are path-connected, a map $f$ is acyclic if and only if the induced map $f_*: H_*(X; M) \to H_*(Y; M)$ is an isomorphism for any $\pi_1(X)$-module (see~\cite[Chapter~4, Lemma~1.6]{weibel_k-book_nodate}). 
-\textbf{add transition}
+
+For this definition to give rise to a well-defined construction, we need to ensure that such an acyclic map exists and does not depend on the choice of target space $Y$. This is guaranteed by the following result, due to Quillen.
 
 \begin{theorem}[{{\cite[Theorem~5.1]{berrick_approach_1982}}}]
     Let $X$ be a path-connected topological space. If $P$ is a perfect normal subgroup of $\pi_1(X)$, then there exists a $+$-construction $f: X \to Y$ relative to $P$. Furthermore, the $+$-construction relative to $P$ is unique up to homotopy equivalence.
@@ -168,7 +169,7 @@ To define a notion of $K$-theory on Waldhausen categories, we will proceed by ob
 \end{definition}
 
 \begin{remark}
-    The classical way to define the $S_{\bullet}$-construction, due to Waldhausen (\textbf{add cite}), is formulated quite differently and allows for a more functorial approach. Let $\Ar{\textbf{n}}$ denote the arrow category of the poset category $0 < 1 < \cdots < n$. Elements thereof are thus given by arrows $i \to j$ (which we will denote $i / j$) whenever $i \leq j$, and there is a unique morphism $i/j \to i'/j'$ if and only if $i \leq i'$ and $j \leq j'$. Elements of $S_n \CC$ can then be seen as functors $A : \Ar{\textbf{n}} \to \CC$, where $A(i/j) := A_{i,j}$, such that
+    The classical way to define the $S_{\bullet}$-construction, due to Waldhausen \cite[\S~1.3]{Waldhausen2006Sep}, is formulated quite differently and allows for a more functorial approach. Let $\Ar{\textbf{n}}$ denote the arrow category of the poset category $0 < 1 < \cdots < n$. Elements thereof are thus given by arrows $i \to j$ (which we will denote $i / j$) whenever $i \leq j$, and there is a unique morphism $i/j \to i'/j'$ if and only if $i \leq i'$ and $j \leq j'$. Elements of $S_n \CC$ can then be seen as functors $A : \Ar{\textbf{n}} \to \CC$, where $A(i/j) := A_{i,j}$, such that
     \begin{itemize}
         \item the object $A_{i,i}$ is the zero-object for all $0 \leq i \leq n$;
         \item for every triple $0 \leq i \leq j \leq k \leq n$, the map $A_{i,j} \to A_{i, k}$ is a cofibration and the sequence $A_{i,j} \rightarrowtail A_{i,k} \twoheadrightarrow A_{j,k}$ is a cofibration sequence.
@@ -177,6 +178,8 @@ To define a notion of $K$-theory on Waldhausen categories, we will proceed by ob
 
     It is clear from the notation we used that both definitions are equivalent.
 \end{remark}
+
+\subsubsection{From Waldhausen categories to spectra}
 
 The assignment of a category to each non-negative integer hints at an underlying structure of a simplicial object in the category of small categories, which we indeed have.
 
@@ -211,10 +214,166 @@ The assignment of a category to each non-negative integer hints at an underlying
     The degeneracy map $d_i : S_{n+1} \CC \to S_n \CC$ is obtained by omitting the $i$-th row and column of an element of $S_{n+1}$, while the face map $s_i : S_n \to S_{n+1}$ takes a sequence $0 = A_0 \rightarrowtail A_1 \rightarrowtail \cdots \rightarrowtail A_n$ (with choices of quotients $A_{i,j}$) and doubles the term $A_i$, reindexing the quotients accordingly.
 \end{proof}
 
+Since the face and degeneracy functors are exact, they preserve weak equivalences, so that restricting each $S_n \CC$ to its subcategory of weak equivalences yields a simplicial small category
+\[ \we{S_\bullet \CC} : \op{\Delta} \longrightarrow \Cat. \]
+Note that $S_0 \CC = *$ is the terminal category, so that $\we{S_\bullet \CC}$ is \emph{reduced}, i.e.,~its value at $[0]$ consists of a single object.
+
+\begin{definition}[{{\cite[Chapter~4, Definition~8.5]{weibel_k-book_nodate}}}]
+    Let $\CC$ be a small Waldhausen category. The \emph{$K$-theory space} of $\CC$ is the loop space
+    \[ K(\CC) := \Omega \catreal{\we{S_\bullet \CC}}. \]
+    The \emph{$K$-theory groups} of $\CC$ are its homotopy groups, i.e.,
+    \[ K_i(\CC) := \pi_i(K(\CC)) = \pi_{i+1} \catreal{\we{S_\bullet \CC}} \qquad (i \geq 0). \]
+\end{definition}
+
+In degree $0$, one verifies (see~\cite[Chapter~4, Proposition~8.4]{weibel_k-book_nodate}) that $K_0(\CC) = \pi_1 \catreal{\we{S_\bullet \CC}}$ is canonically isomorphic to the abelian group generated by weak equivalence classes $[A]$ of objects of $\CC$ subject to the relations $[B] = [A] + [B/A]$ for every cofibration sequence $A \rightarrowtail B \twoheadrightarrow B/A$.
+
+So far we have only produced a single pointed space. The strength of the $S_\bullet$-construction lies in the fact that it may be iterated, and that the resulting sequence of spaces assembles into a spectrum.
+
+Set $S^{(0)} \CC := \CC$, and define inductively $S^{(m+1)} \CC := S_\bullet(S^{(m)} \CC)$ for $m \geq 0$, so that $S^{(m)} \CC$ is an $m$-fold simplicial Waldhausen category. Since $S_0 \DD = *$ for every Waldhausen category $\DD$, each $S^{(m)} \CC$ is reduced in each of its $m$ simplicial directions. Restricting to the weak equivalences in every direction and applying the nerve functor degreewise produces an $(m+1)$-fold simplicial set
+\[ N_\bullet \we{S^{(m)} \CC} : (\op{\Delta})^m \to \Set, \qquad (\textbf{m}, \mathbf{p_1}, \dots, \mathbf{p_m}) \mapsto N_m(\we{S_{p_1} \cdots S_{p_m} \CC}), \]
+whose geometric realization is obtained via the diagonal simplicial set
+\[ \textbf{k} \to N_k(\we{S_k \cdots S_k \CC}). \]
+In particular, $\catreal{\we{S^{(0)} \CC}} = \catreal{\we{\CC}}$ is the classifying space of the category of weak equivalences, and $\catreal{\we{S^{(1)} \CC}} = \catreal{\we{S_\bullet \CC}}$ is the space appearing in the definition of the $K$-theory space. Each $\catreal{\we{S^{(m)} \CC}}$ is pointed, the basepoint in every simplicial direction being given by the zero object.
+
+The structure maps of the spectrum arise from a Yoneda-type argument, which is the one used in~\cite[Sect.~1.2.4]{Dundas2012} for the simplicial set of objects of the $S_\bullet$-construction. Let $\DD$ be a small Waldhausen category. For every morphism $\alpha : \textbf{p} \to \textbf{1}$ in $\Delta$, precomposition with $\Ar{\alpha} : \Ar{\textbf{p}} \to \Ar{\textbf{1}}$ induces an exact functor $\alpha^* : S_1 \DD \to S_p \DD$, which preserves weak equivalences. Sending a pair $(\alpha, \xi)$, where $\alpha \in \Hom[\Delta]{\textbf{p}}{\textbf{1}}$ and $\xi \in N_q (\we{S_1 \DD})$, to the image of $\xi$ under $N_q(\alpha^*)$ therefore defines a map of bisimplicial sets
+\begin{alignat*}{3}
+    \widetilde{\Phi} : &&\Delta^1_\bullet \bar{\times} N_\bullet(\we{S_1 \DD})
+        &\longrightarrow{} && N_\bullet(\we{S_\bullet \DD}) \\
+    &&(\alpha, \xi) \in \Delta^1_p \times N_q(\we{S_1 \DD})
+        &\longmapsto{} && N_q(\alpha^*)(\xi) \in N_q(\we{S_p \DD}),
+\end{alignat*}
+where $\bar{\times}$ denotes the external product of simplicial sets. This map is strictly natural in $\textbf{p}$, since $(\alpha \circ \varphi)^* = \varphi^* \circ \alpha^*$, and strictly natural in $\textbf{q}$, since $N_\bullet(\alpha^*)$ is a map of simplicial sets.
+
+Since $\we{S_0 \DD} = *$, any $\alpha \in \partial \Delta^1_p$ is constant and thus factors through $\textbf{0}$, so that $\alpha^*$ factors through $\we{S_0 \DD} = *$ and $\widetilde{\Phi}(\alpha, \xi)$ is the basepoint of $N_q(\we{S_p \DD})$ for every $\xi$. Likewise, if $\xi$ is the basepoint of $N_q(\we{S_1 \DD})$, i.e.,~the constant $q$-simplex at the zero object of $S_1 \DD$, then $\widetilde{\Phi}(\alpha, \xi)$ is the basepoint as well, since exact functors preserve the zero object. Letting $\bar{\wedge}$ denote the external smash product of pointed simplicial sets, the map $\widetilde{\Phi}$ therefore descends uniquely to a pointed map of bisimplicial sets
+\[ \Phi : S^1 \bar{\wedge} N_\bullet (\we{S_1 \DD}) \longrightarrow N_\bullet (\we{S_\bullet \DD}). \]
+The canonical isomorphism of Waldhausen categories $E : \DD \xto{\cong} S_1 \DD$, sending an object $A$ to the cofibration sequence $0 \rightarrowtail A \twoheadrightarrow 0$ together with its quotient $A/0 \cong A$, identifies $N_\bullet (\we{S_1 \DD})$ with $N_\bullet (\we{\DD})$. Taking diagonals and geometric realizations (the latter commuting with smashes with the finite simplicial set $S^1$) yields a pointed map
+\[ \Sigma \catreal{\we{\DD}} \longrightarrow \catreal{\we{S_\bullet \DD}}, \]
+natural in $\DD$ for exact functors.
+
+\begin{proposition}[{{cf.~\cite[Sect.~1.2.4]{Dundas2012}}}]
+    Let $\CC$ be a small Waldhausen category. For every $m \geq 0$, there is a pointed map
+    \[ \sigma_m : \Sigma \catreal{\we{S^{(m)} \CC}} \to \catreal{\we{S^{(m+1)} \CC}}, \]
+    natural in $\CC$ for exact functors.
+\end{proposition}
+
+\begin{proof}
+    Fix a tuple $([p_1], \dots, [p_m])$ and apply the construction above to the Waldhausen category $\DD = S_{p_1} \cdots S_{p_m} \CC$. As the tuple varies, the maps $\Phi$ are strictly natural in the remaining simplicial directions: the exact functors induced by the simplicial operators of the $S_\bullet$-construction are given by precomposition with maps between arrow categories, and precomposition commutes with precomposition. Assembling over all tuples therefore yields a map of $(m+2)$-fold simplicial sets
+    \[ S^1 \bar{\wedge} \Big( N_\bullet \left(\we{S_1(S^{(m)} \CC)} \right)\Big) \longrightarrow N_\bullet \left(\we{S^{(m+1)} \CC}\right). \]
+    Moreover, the isomorphisms $E : S_{p_1} \cdots S_{p_m} \CC \xto{\cong} S_1(S_{p_1} \cdots S_{p_m} \CC)$ are strictly natural in all directions, so that
+    \[ \operatorname{diag}\big( N_\bullet \we{S_1(S^{(m)} \CC)} \big) \cong \operatorname{diag}\big( N_\bullet \we{S^{(m)} \CC} \big). \]
+    Taking the diagonal in all directions and realizing thus produces the announced map $\sigma_m$. It is pointed, since all the functors involved preserve the zero object, and natural in $\CC$ for exact functors, since such functors commute with the $S_\bullet$-construction and with precomposition with $\Ar{\alpha}$.
+\end{proof}
+The above construction allows for the definition of the $K$-theory specturm of a Waldhausen category.
+\begin{definition}[{{\cite[Definition~1.2.4.2 and Sect.~1.2.6]{Dundas2012}}}]
+    Let $\CC$ be a small Waldhausen category. The sequence of pointed spaces
+    \[ \mathbf{K}(\CC):= \Big( \catreal{\we{\CC}},\ \catreal{\we{S^{(1)} \CC}},\ \dots,\ \catreal{\we{S^{(m)} \CC}},\ \dots \Big), \]
+    equipped with the structure maps $\sigma_m$, is a spectrum, called the \emph{$K$-theory spectrum} of $\CC$.
+\end{definition}
+
+The fundamental property of the $S_\bullet$-construction, from which the good behaviour of this spectrum follows, is Waldhausen's additivity theorem.
+
+\begin{theorem}[Additivity; {{\cite[Sect.~1.4]{Waldhausen2006Sep} and \cite[Theorem~1.2.7.1]{Dundas2012}}}]
+    Let $\CC$ be a small Waldhausen category. The natural map
+    \[ \catreal{\we{S(S_2 \CC)}} \longrightarrow \catreal{\we{S \CC}} \times \catreal{\we{S \CC}} \]
+    is a weak equivalence, and the adjoint of the structure map $\sigma_m$,
+    \[ \catreal{\we{S^{(m)} \CC}} \longrightarrow \Omega \catreal{\we{S^{(m+1)} \CC}}, \]
+    is a weak equivalence for every $m > 0$.
+\end{theorem}
+
+The spectrum-level statement that $\mathbf{K}(S_2 \CC) \to \mathbf{K}(\CC) \times \mathbf{K}(\CC)$ is a stable equivalence follows almost automatically from the construction (see~\cite[Sect.~1.2.4]{Dundas2012}). Just as $K_0$ is the universal generalized rank, the additivity theorem expresses a similar universality for $K$-theory as a functor into spectra, showing that the $S_\bullet$-construction is a good higher-dimensional analog of the definition of $K_0$ (see~\cite[Sect.~1.2.3.1]{Dundas2012}).
+
+\begin{proposition}
+    Let $\CC$ be a small Waldhausen category. The spectrum $\mathbf{K}(\CC)$ is connective, and its homotopy groups are given by
+    \[ \pi_i \mathbf{K}(\CC) \cong
+        \begin{cases}
+            \pi_{i+1} \catreal{\we{S_\bullet \CC}} = K_i(\CC) & \text{if } i \geq 0, \\
+            0 & \text{if } i < 0.
+        \end{cases} \]
+    Moreover, $\mathbf{K}(\CC)$ is a positive $\Omega$-spectrum: the adjoints of its structure maps are weak equivalences for all $m \geq 1$.
+\end{proposition}
+
+\begin{proof}
+    Every category of the form $\we{S_{p_1} \cdots S_{p_m} \CC}$ possesses a zero object, hence its nerve is connected. In other words, the $m$-fold simplicial set $N_\bullet \we{S^{(m)} \CC}$ is connected in each of its $m$ simplicial directions, so that its diagonal is $(m-1)$-connected by the connectivity statement for multi-simplicial sets~\cite[Corollary~A.6.0.8]{Dundas2012}. Consequently, $\pi_i \catreal{\we{S^{(m)} \CC}} = 0$ whenever $i < m$.
+
+    Let $i \geq 0$. Since the colimit defining $\pi_i$ may be computed from the tail of the diagram, and since the adjoints of the structure maps are weak equivalences for all $m \geq 1$ by additivity, we obtain
+    \[ \pi_i \mathbf{K}(\CC) = \colim_m \pi_{i+m} \catreal{\we{S^{(m)} \CC}} = \pi_{i+1} \catreal{\we{S_\bullet \CC}} = K_i(\CC). \]
+    If $i < 0$, choose $m \geq 1$; then $i + m < m$, so that $\pi_{i+m} \catreal{\we{S^{(m)} \CC}} = 0$ by the connectivity statement above, whence $\pi_i \mathbf{K}(\CC) = 0$.
+\end{proof}
+
+\begin{remark}
+    Since the adjoints of the structure maps are weak equivalences in strictly positive degree, the shifted spectrum
+    \[ \Big( \Omega \catreal{\we{S_\bullet \CC}},\; \catreal{\we{S_\bullet \CC}},\; \catreal{\we{S^{(2)} \CC}},\; \dots \Big) \]
+    is an $\Omega$-spectrum, whose $0^{\text{th}}$ space is precisely the $K$-theory space $K(\CC)$ and whose homotopy groups are the $K$-groups of $\CC$. This is the presentation adopted in~\cite[Chapter~4, 8.5.3--8.5.5]{weibel_k-book_nodate}.
+\end{remark}
+
+Specializing to rings, we recover the $K$-theory of the preceding subsections.
+
+\begin{definition}[{{\cite[Definition~1.2.4.4]{Dundas2012}}}]
+    Let $R$ be a ring. The \emph{$K$-theory spectrum} of $R$ is
+    \[ \mathbf{K}(R) := \mathbf{K}(\PP R), \]
+    where $\PP R$ denotes the Waldhausen category of finitely generated projective $R$-modules defined above.
+\end{definition}
+
+\begin{remark}
+    By the proposition above, $\pi_i \mathbf{K}(R) \cong K_i(\PP R)$ for all $i \geq 0$, and these groups agree with the lower $K$-groups for $i = 0, 1$. In general, they agree with Quillen's higher $K$-groups defined through the $+$-construction of the preceding subsubsection; the comparison between the various definitions of algebraic $K$-theory is carried out in~\cite[Chap.~3, Sect.~3.2]{Dundas2012}.
+\end{remark}
+
+Finally, the construction is functorial: any exact functor $f : \mathcal{B} \to \CC$ between small Waldhausen categories induces exact functors $S^{(m)} \mathcal{B} \to S^{(m)} \CC$ in every multidegree for all $m \geq 0$, compatible with the structure maps $\sigma_m$ (exact functors commute with the $S_\bullet$-construction and with precomposition with $\Ar{\alpha}$). Passing to diagonals and geometric realizations produces maps of spectra $\mathbf{K}(\mathcal{B}) \to \mathbf{K}(\CC)$, and, upon taking homotopy groups, maps $K_i(\mathcal{B}) \to K_i(\CC)$ for every $i \geq 0$.
+
 \subsection[Expected properties of K-theory spectra]{Expected properties of $K$-theory spectra}\label{subsection:properties_of_k_theory}
 There are numerous standard results about the algebraic $K$-theory of a ring that naturally translate to more general settings. Consequently, they provide a good baseline to describe what is and isn't a good notion of $K$-theory.
 
 \subsubsection{The Dévissage theorem}
 
+While some generalizations of the Dévissage theorem have been proven (see notably \cite{Raptis2018Nov}), we state here the result for abelian categories. Theorem 5.7 of \cite{Raptis2018Nov} recovers the result on abelian categories by working with a Waldhausen structure on bounded chain complexes.
+
+\begin{theorem}[Dévissage, Chapter V, Theorem 4.1 of \cite{weibel_k-book_nodate}]
+    Let $\iota: \mathcal{A} \subset \mathcal{B}$ be an exact inclusion of abelian categories such that $\mathcal{A}$ is closed under subobjects and quotients, i.e., for a short exact sequence
+    \[ 0 \to A \to B \to C \]
+    such that $B \in \Ob{\mathcal{A}}$, $C$ is in $\mathcal{A}$ if and only if $A$ is in $\mathcal{A}$. Suppose that every object $B \in \Ob{\mathcal{B}}$ has an $\mathcal{A}$-filtration, i.e. a finite filtration
+    \[ 0 = B_r \subset \cdots \subset B_1 \subset B_0 = B, \]
+    coming from short exact sequences $ 0 \to B_i \to B_{i-1} \to B_i / B_{i-1} \to 0$, such that each subquotient $B_i / B_{i-1}$ is in $\mathcal{A}$. Then there is an equivalence of $K$-theory spaces
+    \[ K(\mathcal{A}) \simeq K(\mathcal{B}) \]
+\end{theorem}
+
+The context of abelian categories uses Quillen's $Q$-construction to obtain a $K$-theory space. As such, the proof of Dévissage is most suitable in that context, so we will not develop it here. A concise proof may be found in \cite{weibel_k-book_nodate}.
 
 \subsubsection{The Localization theorem}
+
+In the setting of Waldhausen categories, the role of Quillen's localization theorem for abelian categories, used to produce long exact sequences of $K$-groups, is played by the \emph{Fibration Theorem}. Rather than forming a quotient category explicitly, it compares the $K$-theories of two Waldhausen structures defined on the same underlying category with cofibrations, where one class of weak equivalences refines the other.
+
+\begin{theorem}[Fibration Theorem; {{\cite[Theorem~2.8]{Raptis2018Nov}}}]
+    Let $\CC_v = (\CC, \co{\CC}, v\CC)$ and $\CC_w = (\CC, \co{\CC}, w\CC)$ be small Waldhausen categories sharing the same underlying category $\CC$ and the same class of cofibrations $\co{\CC}$, such that $v\CC \subseteq w\CC$. Suppose that $w\CC$ satisfies the 2-out-of-3 property and every morphism in $\CC$ may be factored as a cofibration followed by a weak equivalence in $w \CC$. Let $\CC^w$ be the full subcategory of $\CC$ spanned by those objects $A \in \CC$ such that the unique morphism $0 \to A$ lies in $w\CC$. Then $\CC^w$, equipped with the cofibrations $\co{\CC} \cap \CC^w$ and weak equivalences $v\CC \cap \CC^w$ (i.e., the morphisms in $\CC^w$ belonging to $\co{\CC}$ and $v\CC$, respectively), is a full Waldhausen subcategory of $\CC_v$, and the sequence of exact functors
+    \[ \CC^w \hookrightarrow \CC_v \to \CC_w \]
+    (where the second functor is the identity on $\CC$) induces a homotopy fiber sequence of $K$-theory spaces
+    \[ K(\CC^w) \longrightarrow K(\CC_v) \longrightarrow K(\CC_w), \]
+    with the canonical null-homotopy of the composite induced by the natural $w$-equivalence from the zero object.
+\end{theorem}
+
+The statement above is a refinement of Waldhausen's original Fibration Theorem~\cite[Theorem~1.6.4]{Waldhausen2006Sep}, in which the cylinder axiom is replaced by the existence of (not necessarily functorial) factorizations and the extension axiom is dropped via an additional application of the Additivity Theorem. For the proof and details of this refinement, we refer to~\cite[Theorem~2.8 and Addendum~2.9]{Raptis2018Nov}.
+
+Taking homotopy groups of the homotopy fiber sequence yields a long exact sequence of $K$-groups (see~\cite[Chapter~4, 1.2]{weibel_k-book_nodate}):
+\[ \cdots \longrightarrow K_{i+1}(\CC_w) \longrightarrow K_i(\CC^w) \longrightarrow K_i(\CC_v) \longrightarrow K_i(\CC_w) \longrightarrow K_{i-1}(\CC^w) \longrightarrow \cdots, \]
+ending in
+\[ \cdots \longrightarrow K_1(\CC_w) \longrightarrow K_0(\CC^w) \longrightarrow K_0(\CC_v) \longrightarrow K_0(\CC_w) \longrightarrow 0. \]
+Here the rightmost map $K_0(\CC_v) \to K_0(\CC_w)$ is surjective because $\CC_v$ and $\CC_w$ have the same objects, and $K_0$ is generated by weak equivalence classes of objects.
+
+\subsubsection[Recovering classical algebraic K-theory]{Recovering classical algebraic $K$-theory}
+
+As was stated before, the category $\Proj{R}$ is inherently a Waldhausen category. However, to show the $K$-theory space associated to this Waldhausen category is precisely the $K$-theory space $K(R) = K_0(R) \times \B \GL[]{R}^+$ requires quite some effort. Classically, this is done by a series of equivalences of spaces arising from different $K$-theory constructions. 
+
+First, Quillen constructed an alternative way to extract a space out of an exact category (such as $\Proj{R}$) through the so-called \emph{$Q$-construction} (see \cite[Chapter 4, Section 6]{weibel_k-book_nodate}). Given an exact category $\CC$, its $K$-theory space is obtained as 
+\[ K(\CC) := \Omega \catreal{Q \CC}.\]
+
+One may show that there is a homotopy equivalence $\catreal{Q \CC} \simeq \catreal{S_\bullet \CC}$, where $\CC$ is given the structure of a Waldhausen category with weak equivalences being isomorphisms (see \cite[Section~1.9]{Waldhausen2006Sep}). In particular, both $K$-theory constructions agree.
+
+Another construction in $K$-theory appears in the context of symmetric monoidal categories. Consider a symmetric monoidal category $\mathcal{S}$ where all morphisms are isomorphisms (for a general symmetric monoidal category, one may do this construction for $\textnormal{iso}\mathcal{S}$ where the morphisms are all isomorphisms of $\mathcal{S}$). There is a "group completion" operation creating a new category $\mathcal{S}^{-1} \mathcal{S}$ which formally inverts the monoidal action of $\mathcal{S}$ on itself. The $K$-theory space is then defined as
+\[ K(S) := \catreal{\mathcal{S}^{-1} \mathcal{S}}. \]
+For an exact category (such as $\Proj{R}$), there is a natural symmetric monoidal structure arising from the direct sum (since an exact category is additive). In case a category $\CC$ is split exact (i.e., all exact sequences split), there is a homotopy equivalence
+\[ \Omega \catreal{Q \CC} \simeq \catreal{\mathcal{S}^{-1} \mathcal{S}}, \]
+where $\mathcal{S} = \textnormal{iso} \CC$. This is proven e.g. in \cite[Chapter IV, Theorem 7.1]{weibel_k-book_nodate}. We may furthermore show that this construction, applied to $\mathcal{S} = \textnormal{iso}\Proj{R}$ recovers the classical $K$-theory space up to homotopy equivalence.
+
+Putting all of this together (with $\mathcal{S} = \textnormal{iso} \Proj{R}$) gives a chain of homotopy equivalences
+\[ K(R) = K_0(R) \times \B \GL[]{R}^+ \simeq \catreal{\mathcal{S}^{-1} \mathcal{S}} \simeq \Omega \catreal{Q \Proj{R}} \simeq \Omega \catreal{\we{S_\bullet \Proj{R}}}. \]
+
+The last space is exactly the $K$-theory space obtained via Waldhausen's $S$-construction, showing that classical $K$-theory may be recovered in this context.
